@@ -81,38 +81,19 @@ jobs:
       # matrix would leave it with missing assets until the next push.
       fail-fast: false
       matrix:
-        kind: ['linux', 'windows', 'windowsarm64', 'macOS', 'macOSarm64', 'linuxarm64']
+        kind: ['windows', 'windowsarm64']
         include:
-          - kind: linux
-            os: ubuntu-latest
-            target: linux-x64
-            name: linux-x64
           - kind: windows
             os: windows-latest
             target: win-x64
             name: win-x64
           - kind: windowsarm64
-            # Native ARM64 runner (same reasoning as linux-arm64): Native AOT
-            # builds on its own architecture instead of relying on the x64
-            # image's cross toolchain. The FFmpeg auto-downloader already picks
-            # the BtbN winarm64 shared build on ARM64 Windows.
+            # Native ARM64 runner: Native AOT builds on its own architecture instead of
+            # relying on the x64 image's cross toolchain. The FFmpeg auto-downloader
+            # already picks the BtbN winarm64 shared build on ARM64 Windows.
             os: windows-11-arm
             target: win-arm64
             name: win-arm64
-          - kind: macOS
-            os: macos-latest
-            target: osx-x64
-            name: osx-x64
-          - kind: macOSarm64
-            os: macos-latest
-            target: osx-arm64
-            name: osx-arm64
-          - kind: linuxarm64
-            # Native ARM64 runner: Native AOT cannot cross-compile from x64 to
-            # linux-arm64 without a cross toolchain, so build it on its own arch.
-            os: ubuntu-24.04-arm
-            target: linux-arm64
-            name: linux-arm64
             
     runs-on: ${{ matrix.os }}
 
