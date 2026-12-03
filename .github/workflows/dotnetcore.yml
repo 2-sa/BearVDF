@@ -1,6 +1,10 @@
 name: Windows 64-bit
 
-on: [pull_request]
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
 
 jobs:
   build:
