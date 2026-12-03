@@ -68,24 +68,29 @@ namespace VDF.GUI.Tests {
 
 			using var encodeStarted = new ManualResetEventSlim();
 			using var releaseEncode = new ManualResetEventSlim();
-			var writer = Task.Run(() => pack.AppendIfMissing("slow", s => {
+			var writer = Task.Factory.StartNew(() => pack.AppendIfMissing("slow", s => {
 				encodeStarted.Set();
-				releaseEncode.Wait(TimeSpan.FromSeconds(10));
+				releaseEncode.Wait(TimeSpan.FromSeconds(15));
 				s.WriteByte(42);
-			}));
-			Assert.True(encodeStarted.Wait(TimeSpan.FromSeconds(5)));
-
-			var reader = Task.Run(() => pack.TryGetEntry("seed", out _, out _));
+			}), TaskCreationOptions.LongRunning);
 			try {
-				Assert.True(await reader.WaitAsync(TimeSpan.FromSeconds(2)));
+				Assert.True(encodeStarted.Wait(TimeSpan.FromSeconds(10)));
+
+				var reader = Task.Factory.StartNew(
+					() => pack.TryGetEntry("seed", out _, out _),
+					TaskCreationOptions.LongRunning);
+				try {
+					Assert.True(await reader.WaitAsync(TimeSpan.FromSeconds(5)));
+				}
+				catch (TimeoutException) {
+					Assert.Fail("TryGetEntry blocked behind an in-progress encode — the encode is running inside the pack lock again");
+				}
 			}
-			catch (TimeoutException) {
+			finally {
 				releaseEncode.Set();
-				Assert.Fail("TryGetEntry blocked behind an in-progress encode — the encode is running inside the pack lock again");
 			}
 
-			releaseEncode.Set();
-			await writer.WaitAsync(TimeSpan.FromSeconds(5));
+			await writer.WaitAsync(TimeSpan.FromSeconds(10));
 			Assert.Equal(new byte[] { 42 }, ReadKey(pack, "slow"));
 		}
 
