@@ -26,7 +26,7 @@ using VDF.GUI.Utils;
 
 namespace VDF.GUI.Views {
 	public class AboutWindow : Window {
-		const string ProjectUrl = "https://github.com/0x90d/videoduplicatefinder";
+		const string ProjectUrl = "https://github.com/2-sa/BearVDF";
 		const string ReleasesUrl = ProjectUrl + "/releases";
 
 		// Designer needs a parameterless ctor.

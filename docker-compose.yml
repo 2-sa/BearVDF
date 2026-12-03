@@ -1,6 +1,6 @@
 services:
   vdf-web:
-    image: ghcr.io/0x90d/vdf-web:latest
+    image: ghcr.io/2-sa/vdf-web:latest
     ports:
       - "8080:8080"
     # environment:

@@ -416,7 +416,7 @@
 	"Message.NoMatchingDuplicates": "There is no duplicate item which matches your filter (if set) and which is checked",
 	"Message.NoScanFolders": "There are no folders to scan. Please go to the settings and add at least one folder to 'Search Directories'.",
 	"Message.OpenHwAccelInfoFailed": "Failed to open URL: https://trac.ffmpeg.org/wiki/HWAccelIntro#PlatformAPIAvailability",
-	"Message.OpenReleaseFailed": "Failed to open URL: https://github.com/0x90d/videoduplicatefinder/releases",
+	"Message.OpenReleaseFailed": "Failed to open URL: https://github.com/2-sa/BearVDF/releases",
 	"Message.RescanConfirm": "Are you sure to perform a rescan?",
 	"Message.SettingsLoadFailed": "Your settings could not be loaded, so VDF started with default settings.\n\n{0}",
 	"Message.RestartRequired": "Please restart VDF to apply new settings.",

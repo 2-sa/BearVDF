@@ -47,7 +47,7 @@ namespace VDF.Core.AI {
 		public const string ModelSha256 = "3afdc8bc63b50558d6e5770f5b799bb82455c2311183a2de43803f343a29d917";
 		// Primary: mirrored release asset on the VDF repo (stable bytes, hash-pinned).
 		// Fallback: the upstream HuggingFace export the mirror was taken from.
-		const string ModelPrimaryUrl = "https://github.com/0x90d/videoduplicatefinder/releases/download/ai-models-v1/dinov2-small-int8.onnx";
+		const string ModelPrimaryUrl = "https://github.com/2-sa/BearVDF/releases/download/ai-models-v1/dinov2-small-int8.onnx";
 		const string ModelFallbackUrl = "https://huggingface.co/Xenova/dinov2-small/resolve/main/onnx/model_quantized.onnx";
 		const string VersionMarkerFileName = "runtime.version";
 

@@ -411,7 +411,7 @@
 	"Message.NoMatchingDuplicates": "No hay ningún duplicado que coincida con tu filtro (si está establecido) y esté marcado",
 	"Message.NoScanFolders": "No hay carpetas para escanear. Ve a configuración y añade al menos una carpeta a 'Directorios de búsqueda'.",
 	"Message.OpenHwAccelInfoFailed": "No se pudo abrir la URL: https://trac.ffmpeg.org/wiki/HWAccelIntro#PlatformAPIAvailability",
-	"Message.OpenReleaseFailed": "No se pudo abrir la URL: https://github.com/0x90d/videoduplicatefinder/releases",
+	"Message.OpenReleaseFailed": "No se pudo abrir la URL: https://github.com/2-sa/BearVDF/releases",
 	"Message.RescanConfirm": "¿Seguro que quieres realizar un reescaneo?",
 	"Message.SettingsLoadFailed": "No se pudo cargar la configuración, por lo que VDF se inició con la configuración predeterminada.\n\n{0}",
 	"Message.RestartRequired": "Por favor reinicia VDF para aplicar la nueva configuración.",

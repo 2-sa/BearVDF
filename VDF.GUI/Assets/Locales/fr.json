@@ -411,7 +411,7 @@
 	"Message.NoMatchingDuplicates": "Il n'y a aucun doublon correspondant à votre filtre (si défini) et coché",
 	"Message.NoScanFolders": "Il n'y a aucun dossier à analyser. Veuillez aller dans les paramètres et ajouter au moins un dossier à « Répertoires de recherche ».",
 	"Message.OpenHwAccelInfoFailed": "Échec de l'ouverture de l'URL : https://trac.ffmpeg.org/wiki/HWAccelIntro#PlatformAPIAvailability",
-	"Message.OpenReleaseFailed": "Échec de l'ouverture de l'URL : https://github.com/0x90d/videoduplicatefinder/releases",
+	"Message.OpenReleaseFailed": "Échec de l'ouverture de l'URL : https://github.com/2-sa/BearVDF/releases",
 	"Message.RescanConfirm": "Êtes-vous sûr de vouloir relancer l'analyse ?",
 	"Message.SettingsLoadFailed": "Les paramètres n'ont pas pu être chargés, VDF a donc démarré avec les paramètres par défaut.\n\n{0}",
 	"Message.RestartRequired": "Veuillez redémarrer VDF pour appliquer les nouveaux paramètres.",

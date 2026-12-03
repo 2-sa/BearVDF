@@ -416,7 +416,7 @@
 	"Message.NoMatchingDuplicates": "Нет дубликата, который соответствует вашему фильтру (если задан) и который отмечен",
 	"Message.NoScanFolders": "Нет папок для сканирования. Перейдите в настройки и добавьте хотя бы одну папку в «Папки поиска».",
 	"Message.OpenHwAccelInfoFailed": "Не удалось открыть URL: https://trac.ffmpeg.org/wiki/HWAccelIntro#PlatformAPIAvailability",
-	"Message.OpenReleaseFailed": "Не удалось открыть URL: https://github.com/0x90d/videoduplicatefinder/releases",
+	"Message.OpenReleaseFailed": "Не удалось открыть URL: https://github.com/2-sa/BearVDF/releases",
 	"Message.RescanConfirm": "Вы уверены, что хотите выполнить повторное сканирование?",
 	"Message.SettingsLoadFailed": "Ваши настройки не удалось загрузить, поэтому VDF запущен с настройками по умолчанию.\n\n{0}",
 	"Message.RestartRequired": "Пожалуйста, перезапустите VDF для применения новых настроек.",

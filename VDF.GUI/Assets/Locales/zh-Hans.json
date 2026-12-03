@@ -411,7 +411,7 @@
 	"Message.NoMatchingDuplicates": "没有符合筛选条件（如设置）且已勾选的重复项",
 	"Message.NoScanFolders": "没有要扫描的文件夹。请在设置中至少添加一个“搜索目录”。",
 	"Message.OpenHwAccelInfoFailed": "打开 URL 失败： https://trac.ffmpeg.org/wiki/HWAccelIntro#PlatformAPIAvailability",
-	"Message.OpenReleaseFailed": "打开 URL 失败： https://github.com/0x90d/videoduplicatefinder/releases",
+	"Message.OpenReleaseFailed": "打开 URL 失败： https://github.com/2-sa/BearVDF/releases",
 	"Message.RescanConfirm": "确定要重新扫描吗？",
 	"Message.SettingsLoadFailed": "无法加载设置，VDF 已使用默认设置启动。\n\n{0}",
 	"Message.RestartRequired": "请重启 VDF 以应用新设置。",

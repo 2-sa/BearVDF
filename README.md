@@ -66,13 +66,13 @@ CLI: `--ai-matching`, `--ai-percent`, `--ai-partial`, `--ai-partial-hit-percent`
 
 # Downloads
 
-[Daily build](https://github.com/0x90d/videoduplicatefinder/releases/tag/4.1.x) — attachments are automatically rebuilt and replaced on every commit.
+[Daily build](https://github.com/2-sa/BearVDF/releases/tag/4.1.x) — attachments are automatically rebuilt and replaced on every commit.
 
-[Versioned releases](https://github.com/0x90d/videoduplicatefinder/releases) (tags like `v4.1.1`) are published now and then, and their files never change afterwards. Package managers and anyone who needs a fixed download should use those.
+[Versioned releases](https://github.com/2-sa/BearVDF/releases) (tags like `v4.1.1`) are published now and then, and their files never change afterwards. Package managers and anyone who needs a fixed download should use those.
 
-> **Prefer the classic interface?** 4.1 introduces a redesigned interface. The final classic-UI build stays available on the [4.0.x release](https://github.com/0x90d/videoduplicatefinder/releases/tag/4.0.x) — databases and settings are compatible both ways.
+> **Prefer the classic interface?** 4.1 introduces a redesigned interface. The final classic-UI build stays available on the [4.0.x release](https://github.com/2-sa/BearVDF/releases/tag/4.0.x) — databases and settings are compatible both ways.
 
-> **Upgrading from 3.x:** your scan database is migrated automatically on first load. Cached image hashes are recomputed on the next scan (image processing moved from ImageSharp to FFmpeg); video hashes are unaffected. Downgrading back to 3.x after the migration is not recommended. The last 3.x build remains available on the [3.0.x release](https://github.com/0x90d/videoduplicatefinder/releases/tag/3.0.x).
+> **Upgrading from 3.x:** your scan database is migrated automatically on first load. Cached image hashes are recomputed on the next scan (image processing moved from ImageSharp to FFmpeg); video hashes are unaffected. Downgrading back to 3.x after the migration is not recommended. The last 3.x build remains available on the [3.0.x release](https://github.com/2-sa/BearVDF/releases/tag/3.0.x).
 
 Available packages per platform:
 - `GUI-<platform>` — desktop application
@@ -143,7 +143,7 @@ Same as the GUI: FFmpeg and FFprobe must be on your `PATH` or in the same direct
 
 ### Installation
 
-Download `CLI-<platform>` from the [releases page](https://github.com/0x90d/videoduplicatefinder/releases/tag/4.1.x) and extract it.
+Download `CLI-<platform>` from the [releases page](https://github.com/2-sa/BearVDF/releases/tag/4.1.x) and extract it.
 
 On Linux/macOS, make the binary executable:
 ```bash
@@ -245,7 +245,7 @@ FFmpeg and FFprobe are required. When running outside Docker, VDF.Web will attem
 
 ### Installation (self-contained archive)
 
-Download `Web-<platform>` from the [releases page](https://github.com/0x90d/videoduplicatefinder/releases/tag/4.1.x) and extract it.
+Download `Web-<platform>` from the [releases page](https://github.com/2-sa/BearVDF/releases/tag/4.1.x) and extract it.
 
 On Linux/macOS:
 ```bash
@@ -294,10 +294,10 @@ docker run -d \
   -v vdf-db:/root/.config/VDF \
   -v vdf-state:/root/.local/state/VDF \
   -v /path/to/your/media:/media:ro \
-  ghcr.io/0x90d/vdf-web:latest
+  ghcr.io/2-sa/vdf-web:latest
 ```
 
-`:latest` follows the daily build. To stay on a versioned release, use its number instead, for example `ghcr.io/0x90d/vdf-web:4.1.1`.
+`:latest` follows the daily build. To stay on a versioned release, use its number instead, for example `ghcr.io/2-sa/vdf-web:4.1.1`.
 
 Then open **http://localhost:8080** in your browser.
 Check the password with `docker logs vdf-web` and enter it to log in.
@@ -312,7 +312,7 @@ docker run -d \
   -v vdf-db:/root/.config/VDF \
   -v vdf-state:/root/.local/state/VDF \
   -v /path/to/your/media:/media:ro \
-  ghcr.io/0x90d/vdf-web:latest
+  ghcr.io/2-sa/vdf-web:latest
 ```
 
 ### docker compose (recommended for permanent installs)
@@ -351,7 +351,7 @@ docker compose pull && docker compose up -d
 ### Notes
 
 - The container image is built for `linux/amd64` and `linux/arm64` (Raspberry Pi / NAS ARM boards).
-- The image is published to [GitHub Container Registry](https://github.com/0x90d/videoduplicatefinder/pkgs/container/vdf-web) and updated automatically on every commit.
+- The image is published to [GitHub Container Registry](https://github.com/2-sa/BearVDF/pkgs/container/vdf-web) and updated automatically on every commit.
 
 ---
 
@@ -372,7 +372,7 @@ The optional AI components are downloaded separately on first use and carry thei
 - [AcoustID.NET by wo80](https://github.com/wo80/AcoustID.NET) — the audio fingerprinting pipeline (Chromaprint-style chroma extraction, FIR smoothing, and fingerprint encoding) used for partial clip detection is derived from this library, licensed under LGPL 2.1
 
 - [ONNX Runtime](https://github.com/microsoft/onnxruntime) (Microsoft, MIT) — inference engine for the optional AI matching feature
-- [DINOv2](https://github.com/facebookresearch/dinov2) (Meta AI, Apache-2.0) — the image embedding model behind AI matching, used as the int8-quantized ONNX export from [Xenova/dinov2-small](https://huggingface.co/Xenova/dinov2-small) (mirrored on this repo's [ai-models-v1 release](https://github.com/0x90d/videoduplicatefinder/releases/tag/ai-models-v1))
+- [DINOv2](https://github.com/facebookresearch/dinov2) (Meta AI, Apache-2.0) — the image embedding model behind AI matching, used as the int8-quantized ONNX export from [Xenova/dinov2-small](https://huggingface.co/Xenova/dinov2-small) (mirrored on this repo's [ai-models-v1 release](https://github.com/2-sa/BearVDF/releases/tag/ai-models-v1))
 
 # Building
 - .NET 11.x

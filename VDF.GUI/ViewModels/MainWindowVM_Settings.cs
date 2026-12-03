@@ -124,7 +124,7 @@ namespace VDF.GUI.ViewModels {
 		public ReactiveCommand<Unit, Unit> OpenWikiLinkCommand => ReactiveCommand.CreateFromTask(async () => {
 			try {
 				Process.Start(new ProcessStartInfo {
-					FileName = "https://github.com/0x90d/videoduplicatefinder/wiki/Setup-&-Use",
+					FileName = "https://github.com/2-sa/BearVDF/wiki/Setup-&-Use",
 					UseShellExecute = true
 				})?.Dispose();
 			}

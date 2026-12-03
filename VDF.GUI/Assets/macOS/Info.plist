@@ -5,7 +5,7 @@
     <key>CFBundleExecutable</key>
     <string>VDF.GUI</string>
     <key>CFBundleIdentifier</key>
-    <string>com.0x90d.videoduplicatefinder</string>
+    <string>com.2-sa.bearvdf</string>
     <key>CFBundleName</key>
     <string>Video Duplicate Finder</string>
     <key>CFBundleDisplayName</key>
