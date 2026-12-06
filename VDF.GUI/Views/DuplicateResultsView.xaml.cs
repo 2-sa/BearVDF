@@ -36,6 +36,7 @@ namespace VDF.GUI.Views {
 			if (this.FindControl<Button>("AutoSelectButton")?.Flyout is MenuFlyout autoSelectFlyout)
 				autoSelectFlyout.Opening += (_, _) => RebuildSavedExpressionItems();
 			AddHandler(ContextRequestedEvent, OnRowContextRequestedByKeyboard);
+			AddHandler(KeyDownEvent, OnSideBySideKeyDown);
 		}
 
 		// A list item is announced by ONE name; by default that is its content's ToString(),
@@ -128,9 +129,18 @@ namespace VDF.GUI.Views {
 		/// <summary>The control keyboard shortcuts are attached to (see ApplyKeyboardShortcuts).</summary>
 		internal ListBox ShortcutTarget => ResultsListControl;
 
-		/// <summary>Where keyboard focus belongs when the view comes up: the selected row, else the first one.</summary>
-		internal Control FocusTarget =>
-			ResultsListControl.ContainerFromIndex(Math.Max(ResultsListControl.SelectedIndex, 0)) ?? ResultsListControl;
+		/// <summary>Where keyboard focus belongs when the view comes up: active Side-by-Side button, or selected list row.</summary>
+		internal Control FocusTarget {
+			get {
+				if (ViewModel?.IsSideBySideMode == true) {
+					if (ViewModel.SideBySideHasPair && this.FindControl<Button>("SideBySideKeepLeftButton") is { } keepLeft)
+						return keepLeft;
+					if (this.FindControl<Button>("SideBySideModeButton") is { } sbsBtn)
+						return sbsBtn;
+				}
+				return ResultsListControl.ContainerFromIndex(Math.Max(ResultsListControl.SelectedIndex, 0)) ?? ResultsListControl;
+			}
+		}
 
 		MainWindowVM? ViewModel => DataContext as MainWindowVM;
 
@@ -247,6 +257,77 @@ namespace VDF.GUI.Views {
 		void OnThumbnailDoubleTapped(object? sender, TappedEventArgs e) {
 			ViewModel?.ThumbnailDoubleClickCommand.Execute().Subscribe();
 			e.Handled = true;
+		}
+
+		void OnSideBySideLeftDoubleTapped(object? sender, TappedEventArgs e) {
+			ViewModel?.SideBySideOpenLeftFileCommand.Execute().Subscribe();
+			e.Handled = true;
+		}
+
+		void OnSideBySideRightDoubleTapped(object? sender, TappedEventArgs e) {
+			ViewModel?.SideBySideOpenRightFileCommand.Execute().Subscribe();
+			e.Handled = true;
+		}
+
+		void OnSideBySideKeyDown(object? sender, KeyEventArgs e) {
+			if (e.Handled || ViewModel is not { IsSideBySideMode: true, SideBySideHasGroup: true } vm)
+				return;
+			if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is Control focused &&
+				(focused is TextBox || focused.FindAncestorOfType<TextBox>(includeSelf: true) != null ||
+				 focused is NumericUpDown || focused.FindAncestorOfType<NumericUpDown>(includeSelf: true) != null ||
+				 focused is ComboBox || focused.FindAncestorOfType<ComboBox>(includeSelf: true) != null))
+				return;
+
+			bool ctrl = e.KeyModifiers.HasFlag(KeyModifiers.Control);
+			bool noMod = e.KeyModifiers == KeyModifiers.None;
+
+			if (ctrl && e.Key == Key.Z) {
+				vm.SideBySideUndoCommand.Execute().Subscribe();
+				e.Handled = true;
+				return;
+			}
+			if (!noMod) return;
+
+			switch (e.Key) {
+				case Key.D1:
+				case Key.NumPad1:
+				case Key.A:
+					if (vm.SideBySideHasPair) {
+						vm.SideBySideKeepLeftCommand.Execute().Subscribe();
+						e.Handled = true;
+					}
+					break;
+				case Key.D2:
+				case Key.NumPad2:
+				case Key.D:
+					if (vm.SideBySideHasPair) {
+						vm.SideBySideKeepRightCommand.Execute().Subscribe();
+						e.Handled = true;
+					}
+					break;
+				case Key.Left:
+					vm.SideBySidePreviousGroupCommand.Execute().Subscribe();
+					e.Handled = true;
+					break;
+				case Key.Right:
+					vm.SideBySideNextGroupCommand.Execute().Subscribe();
+					e.Handled = true;
+					break;
+				case Key.N:
+					vm.SideBySideNotAMatchCommand.Execute().Subscribe();
+					e.Handled = true;
+					break;
+				case Key.Space:
+					if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is Control btn &&
+						(btn is Button || btn is ToggleButton || btn is CheckBox ||
+						 btn.FindAncestorOfType<Button>() != null ||
+						 btn.FindAncestorOfType<ToggleButton>() != null ||
+						 btn.FindAncestorOfType<CheckBox>() != null))
+						return;
+					vm.SideBySideKeepBothCommand.Execute().Subscribe();
+					e.Handled = true;
+					break;
+			}
 		}
 
 		// Click on the path line copies the full path (locked design decision 5), but only

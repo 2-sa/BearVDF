@@ -453,6 +453,10 @@ namespace VDF.GUI.ViewModels {
 					this.RaisePropertyChanged(nameof(ResultsShowClipOffsetColumn));
 				if (e.PropertyName == nameof(SettingsFile.ResultsShowDateModified))
 					RebuildResultsList();
+				if (e.PropertyName == nameof(SettingsFile.ResultsSideBySideMode))
+					OnSideBySideModeSettingChanged();
+				if (e.PropertyName == nameof(SettingsFile.ResultsSideBySideAutoAdvance))
+					this.RaisePropertyChanged(nameof(SideBySideAutoAdvance));
 				// Editing any profile-managed knob re-derives the Setup screen's selection
 				// (switches the card to Custom when values no longer match a bundle).
 				if (e.PropertyName is nameof(SettingsFile.Percent)
@@ -551,6 +555,10 @@ namespace VDF.GUI.ViewModels {
 				DuplicatesCheckedSizeInternal -= CheckedSizeOf((DuplicateItemVM)sender);
 				AdjustCheckedGroupIndex((DuplicateItemVM)sender, -1);
 			}
+			if (ReferenceEquals(sender, SideBySideLeftItem))
+				this.RaisePropertyChanged(nameof(SideBySideLeftChecked));
+			if (ReferenceEquals(sender, SideBySideRightItem))
+				this.RaisePropertyChanged(nameof(SideBySideRightChecked));
 		}
 
 		public async void Thumbnails_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e) {

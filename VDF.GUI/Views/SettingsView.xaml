@@ -16,12 +16,17 @@
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="Template">
         <ControlTemplate>
-          <StackPanel>
-            <Grid ColumnDefinitions="*,Auto" Margin="2,13">
+          <Border Background="{DynamicResource VdfCardBrush}"
+                  BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  Padding="16,12"
+                  Margin="0,0,0,6">
+            <Grid ColumnDefinitions="*,Auto">
               <StackPanel Grid.Column="0" Margin="0,0,18,0" Spacing="2" VerticalAlignment="Center">
                 <TextBlock FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"
                            Text="{TemplateBinding Title}" />
-                <TextBlock FontSize="12.5" Opacity="{DynamicResource VdfTextDim70Opacity}" TextWrapping="Wrap" MaxWidth="470"
+                <TextBlock FontSize="12.5" Opacity="{DynamicResource VdfTextDim75Opacity}" TextWrapping="Wrap" MaxWidth="470"
                            HorizontalAlignment="Left"
                            Text="{TemplateBinding Description}"
                            IsVisible="{TemplateBinding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
@@ -34,9 +39,7 @@
                                 Content="{TemplateBinding Content}"
                                 ContentTemplate="{TemplateBinding ContentTemplate}" />
             </Grid>
-            <Border Height="1" Background="{actipro:ThemeResource Container3BorderBrush}"
-                    IsVisible="{TemplateBinding ShowSeparator}" />
-          </StackPanel>
+          </Border>
         </ControlTemplate>
       </Setter>
     </Style>
@@ -635,6 +638,14 @@
 
               <TextBlock Classes="subcaption"
                          Text="{Binding Source={x:Static local:App.Lang}, Path=[Settings.Sub.ResultsList]}" />
+
+              <views:SettingRow
+                  Title="{Binding Source={x:Static local:App.Lang}, Path=[Settings.Row.SideBySideDefault.Title]}"
+                  Description="{Binding Source={x:Static local:App.Lang}, Path=[Settings.Row.SideBySideDefault.Desc]}"
+                  SearchTags="side by side compare view mode large images review">
+                <ToggleSwitch Classes="plain"
+                              IsChecked="{Binding Source={x:Static Settings:SettingsFile.Instance}, Path=ResultsSideBySideMode}" />
+              </views:SettingRow>
 
               <views:SettingRow
                   Title="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Settings.GeneratePreviewImages]}"

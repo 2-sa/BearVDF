@@ -228,13 +228,42 @@
       </DockPanel>
     </Border>
 
-    <!-- ======== Toolbar: sort + filter chips ======== -->
+    <!-- ======== Toolbar: sort + filter chips + View Switcher ======== -->
     <Border
         Grid.Row="1"
-        Padding="8,6"
-        Background="{actipro:ThemeResource Container2BackgroundBrush}"
-        BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
-        BorderThickness="0,0,0,1">
+        Margin="12,8,12,0"
+        Padding="10,7"
+        Background="{DynamicResource VdfCardBrush}"
+        BorderBrush="{DynamicResource VdfCardBorderBrush}"
+        BorderThickness="1"
+        CornerRadius="10">
+      <DockPanel LastChildFill="True">
+        <Border DockPanel.Dock="Right" Classes="segmented-host" Margin="10,0,0,0" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="2">
+            <Button x:Name="ListModeButton"
+                    Classes="segmented"
+                    Classes.active="{Binding IsListViewMode}"
+                    Command="{Binding SetResultsViewModeCommand}"
+                    CommandParameter="List"
+                    AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.List]}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <PathIcon Width="13" Height="13" Data="M2,3 H18 V5.5 H2 Z M2,8.75 H18 V11.25 H2 Z M2,14.5 H18 V17 H2 Z" />
+                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.List]}" />
+              </StackPanel>
+            </Button>
+            <Button x:Name="SideBySideModeButton"
+                    Classes="segmented"
+                    Classes.active="{Binding IsSideBySideMode}"
+                    Command="{Binding SetResultsViewModeCommand}"
+                    CommandParameter="SideBySide"
+                    AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.SideBySide]}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <PathIcon Width="13" Height="13" Data="M2,3 H9 V17 H2 Z M11,3 H18 V17 H11 Z" />
+                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.SideBySide]}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
       <WrapPanel VerticalAlignment="Center">
         <TextBlock x:Name="SortLabel" Margin="0,0,4,0" VerticalAlignment="Center" FontSize="12"
                    Text="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Filter.Sort]}" />
@@ -381,9 +410,11 @@
         <ToggleButton
             Classes="chip"
             Margin="10,0,0,0"
+            IsVisible="{Binding IsListViewMode}"
             IsChecked="{Binding Source={x:Static Settings:SettingsFile.Instance}, Path=ResultsCompactRows}"
             Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.Toolbar.CompactRows]}" />
       </WrapPanel>
+      </DockPanel>
     </Border>
 
     <!-- ======== Column header strip (right-click: column menu) ========
@@ -393,10 +424,12 @@
     <Border
         x:Name="ColumnHeaderStrip"
         Grid.Row="2"
+        Margin="0,8,0,0"
         Padding="6,4"
         Background="{actipro:ThemeResource Container2BackgroundBrush}"
         BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
-        BorderThickness="0,0,0,1">
+        BorderThickness="0,1,0,1"
+        IsVisible="{Binding IsListViewMode}">
       <Border.ContextMenu>
         <ContextMenu>
           <MenuItem
@@ -483,10 +516,11 @@
       </DockPanel>
     </Border>
 
-    <!-- ======== Flattened results list ======== -->
+    <!-- ======== Results workspace (List view + Large Side-by-Side Compare) ======== -->
+    <Grid Grid.Row="3">
     <ListBox
         x:Name="ResultsList"
-        Grid.Row="3"
+        IsVisible="{Binding IsListViewMode}"
         AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[A11y.Results.List]}"
         Classes="results"
         Background="Transparent"
@@ -553,6 +587,11 @@
                   CommandParameter="{Binding}"
                   Content="{Binding IsCollapsed, Converter={StaticResource ChevronConverter}}" />
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4">
+                <Button
+                    Classes="group-action"
+                    Command="{Binding $parent[UserControl].((vm:MainWindowVM)DataContext).OpenGroupInSideBySideCommand}"
+                    CommandParameter="{Binding}"
+                    Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.SideBySide]}" />
                 <Button
                     Classes="group-action"
                     Command="{Binding $parent[UserControl].((vm:MainWindowVM)DataContext).CompareGroupHeaderCommand}"
@@ -1061,6 +1100,466 @@
         </DataTemplate>
       </ListBox.DataTemplates>
     </ListBox>
+
+    <!-- ======== Large Side-by-Side Comparison Workspace ======== -->
+    <Grid x:Name="SideBySidePanel"
+          IsVisible="{Binding IsSideBySideMode}"
+          RowDefinitions="Auto,Auto,Auto,*,Auto"
+          Margin="12,10,12,10">
+
+      <!-- Row 0: Group Navigator + Auto-next + Full Comparer + Undo -->
+      <Border Grid.Row="0" Classes="fluent-card" Padding="12,8">
+        <DockPanel LastChildFill="True">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <CheckBox Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.AutoAdvance]}"
+                      IsChecked="{Binding SideBySideAutoAdvance}"
+                      ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.AutoAdvanceTip]}"
+                      FontSize="12.5"
+                      VerticalAlignment="Center" />
+            <Button x:Name="SideBySideFullComparerButton"
+                    Command="{Binding SideBySideOpenFullComparerCommand}"
+                    IsEnabled="{Binding SideBySideHasGroup}"
+                    Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.FullComparer]}"
+                    Padding="10,5"
+                    FontSize="12.5" />
+            <Button x:Name="SideBySideUndoButton"
+                    Command="{Binding SideBySideUndoCommand}"
+                    IsEnabled="{Binding SideBySideHasGroup}"
+                    Padding="10,5"
+                    FontSize="12.5"
+                    AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.Undo]}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.Undo]}" />
+                <Border Classes="sbs-kbd">
+                  <TextBlock Text="Ctrl+Z" />
+                </Border>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Button x:Name="SideBySidePrevGroupButton"
+                    Command="{Binding SideBySidePreviousGroupCommand}"
+                    IsEnabled="{Binding SideBySideHasGroup}"
+                    Padding="10,5"
+                    FontSize="12.5"
+                    AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.PrevGroup]}">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <TextBlock FontWeight="Bold" Text="&lt;" />
+                <TextBlock Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.PrevGroup]}" />
+              </StackPanel>
+            </Button>
+
+            <TextBlock FontSize="13.5"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center"
+                       Text="{Binding SideBySideGroupCounterText}" />
+
+            <Button x:Name="SideBySideNextGroupButton"
+                    Command="{Binding SideBySideNextGroupCommand}"
+                    IsEnabled="{Binding SideBySideHasGroup}"
+                    Padding="10,5"
+                    FontSize="12.5"
+                    AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.NextGroup]}">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <TextBlock Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.NextGroup]}" />
+                <TextBlock FontWeight="Bold" Text="&gt;" />
+              </StackPanel>
+            </Button>
+
+            <Border Background="{DynamicResource VdfMutedSoftBrush}"
+                    BorderBrush="{DynamicResource VdfMutedBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="8,3"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding SideBySideShowPairInfo}">
+              <TextBlock FontSize="12" FontWeight="SemiBold" Text="{Binding SideBySidePairInfoText}" />
+            </Border>
+
+            <Border Background="{DynamicResource VdfGoodSoftBrush}"
+                    BorderBrush="{DynamicResource VdfGoodBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="8,3"
+                    VerticalAlignment="Center"
+                    IsVisible="{Binding SideBySideHasMatchText}">
+              <TextBlock FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{DynamicResource VdfGoodBrush}"
+                         Text="{Binding SideBySideMatchText}" />
+            </Border>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- Row 1: Group review progress bar -->
+      <ProgressBar Grid.Row="1"
+                   Margin="0,6,0,0"
+                   Height="4"
+                   Minimum="0"
+                   Maximum="100"
+                   Value="{Binding SideBySideProgressPercent}"
+                   AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.Progress]}" />
+
+      <!-- Row 2: Action feedback toast -->
+      <Border x:Name="SideBySideFeedbackBanner"
+              Grid.Row="2"
+              Margin="0,8,0,0"
+              Padding="12,7"
+              CornerRadius="8"
+              BorderThickness="1"
+              Background="{DynamicResource VdfGoodSoftBrush}"
+              BorderBrush="{DynamicResource VdfGoodBorderBrush}"
+              IsVisible="{Binding SideBySideHasFeedback}">
+        <DockPanel LastChildFill="True">
+          <Button DockPanel.Dock="Right"
+                  Padding="10,3"
+                  FontSize="12"
+                  Command="{Binding SideBySideUndoCommand}"
+                  Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.Undo]}" />
+          <TextBlock FontSize="12.5"
+                     FontWeight="SemiBold"
+                     VerticalAlignment="Center"
+                     Foreground="{DynamicResource VdfGoodBrush}"
+                     Text="{Binding SideBySideFeedbackText}" />
+        </DockPanel>
+      </Border>
+
+      <!-- Row 3: Empty state + Large Left/Right Comparison Cards -->
+      <TextBlock Grid.Row="3"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 FontSize="15"
+                 Opacity="{DynamicResource VdfTextDim80Opacity}"
+                 Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.Empty]}"
+                 IsVisible="{Binding !SideBySideHasGroup}" />
+
+      <Grid Grid.Row="3"
+            Margin="0,10,0,10"
+            ColumnDefinitions="*,14,*"
+            IsVisible="{Binding SideBySideHasGroup}">
+
+        <!-- LEFT CARD -->
+        <Border Grid.Column="0"
+                Classes="compare-card"
+                Classes.best="{Binding SideBySideIsLeftBest}"
+                Classes.marked="{Binding SideBySideLeftChecked}"
+                Padding="14">
+          <Grid RowDefinitions="Auto,*,Auto,Auto,Auto">
+            <DockPanel Grid.Row="0" LastChildFill="True" Margin="0,0,0,10">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <CheckBox IsChecked="{Binding SideBySideLeftChecked}"
+                          AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[A11y.Comparer.LeftFile]}" />
+                <Button Command="{Binding SideBySideOpenLeftFileCommand}"
+                        Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.OpenFile]}"
+                        Padding="9,3"
+                        FontSize="12" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Border Background="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}"
+                        CornerRadius="6"
+                        Padding="8,2">
+                  <TextBlock FontSize="11.5"
+                             FontWeight="SemiBold"
+                             Foreground="{DynamicResource VdfAccentTextBrush}"
+                             Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.Left]}" />
+                </Border>
+                <Border Background="{DynamicResource VdfGoodSoftBrush}"
+                        BorderBrush="{DynamicResource VdfGoodBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="8,2"
+                        IsVisible="{Binding SideBySideIsLeftBest}">
+                  <TextBlock FontSize="11.5"
+                             FontWeight="Bold"
+                             Foreground="{DynamicResource VdfGoodBrush}"
+                             Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.Row.Best]}" />
+                </Border>
+                <Border Background="{DynamicResource VdfDangerSoftBrush}"
+                        BorderBrush="{DynamicResource VdfDangerBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="8,2"
+                        IsVisible="{Binding SideBySideLeftChecked}">
+                  <TextBlock FontSize="11.5"
+                             FontWeight="SemiBold"
+                             Foreground="{DynamicResource VdfDangerBrush}"
+                             Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.MarkedForDeletion]}" />
+                </Border>
+              </StackPanel>
+            </DockPanel>
+
+            <Border Grid.Row="1"
+                    Background="{DynamicResource VdfPreviewCanvasBrush}"
+                    BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    ClipToBounds="True"
+                    MinHeight="240"
+                    ToolTip.Tip="{Binding SideBySideLeftPath}">
+              <Grid>
+                <Image Source="{Binding SideBySideLeftImage}"
+                       Stretch="Uniform"
+                       DoubleTapped="OnSideBySideLeftDoubleTapped" />
+                <Border HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Margin="8"
+                        Padding="8,3"
+                        CornerRadius="6"
+                        Background="{DynamicResource VdfCardBrush}"
+                        BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                        BorderThickness="1"
+                        IsVisible="{Binding SideBySideIsLoadingImages}">
+                  <TextBlock FontSize="11.5"
+                             Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.LoadingPreview]}" />
+                </Border>
+              </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="2" Margin="0,10,0,6" Spacing="2">
+              <TextBlock FontSize="14.5"
+                         FontWeight="SemiBold"
+                         TextTrimming="CharacterEllipsis"
+                         Text="{Binding SideBySideLeftFileName}"
+                         ToolTip.Tip="{Binding SideBySideLeftPath}" />
+              <ctl:MiddleEllipsisTextBlock FontSize="12"
+                                           Opacity="{DynamicResource VdfTextDim80Opacity}"
+                                           Text="{Binding SideBySideLeftFolder}"
+                                           ToolTip.Tip="{Binding SideBySideLeftPath}" />
+            </StackPanel>
+
+            <ItemsControl Grid.Row="3"
+                          Margin="0,0,0,8"
+                          ItemsSource="{Binding SideBySideLeftChips}"
+                          AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[A11y.Comparer.LeftFile]}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="Settings:MetaChip">
+                  <Border Classes="sbs-chip"
+                          Classes.hi="{Binding IsBetter}"
+                          Classes.lo="{Binding IsWorse}">
+                    <TextBlock Text="{Binding Text}" />
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Grid Grid.Row="4" ColumnDefinitions="*,Auto">
+              <Button x:Name="SideBySideKeepLeftButton"
+                      Grid.Column="0"
+                      Margin="0,0,8,0"
+                      Classes="solid keep-btn"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Command="{Binding SideBySideKeepLeftCommand}"
+                      IsEnabled="{Binding SideBySideHasPair}"
+                      AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.KeepLeft]}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.KeepLeft]}" />
+                  <Border Classes="sbs-kbd">
+                    <TextBlock Text="1" />
+                  </Border>
+                </StackPanel>
+              </Button>
+              <Button x:Name="SideBySideDeleteLeftButton"
+                      Grid.Column="1"
+                      Classes="solid danger-outline-btn"
+                      Command="{Binding SideBySideDeleteLeftCommand}"
+                      Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.DeleteThis]}" />
+            </Grid>
+          </Grid>
+        </Border>
+
+        <!-- RIGHT CARD -->
+        <Border Grid.Column="2"
+                Classes="compare-card"
+                Classes.best="{Binding SideBySideIsRightBest}"
+                Classes.marked="{Binding SideBySideRightChecked}"
+                Padding="14"
+                IsVisible="{Binding SideBySideHasPair}">
+          <Grid RowDefinitions="Auto,*,Auto,Auto,Auto">
+            <DockPanel Grid.Row="0" LastChildFill="True" Margin="0,0,0,10">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <CheckBox IsChecked="{Binding SideBySideRightChecked}"
+                          AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[A11y.Comparer.RightFile]}" />
+                <Button Command="{Binding SideBySideOpenRightFileCommand}"
+                        Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.OpenFile]}"
+                        Padding="9,3"
+                        FontSize="12" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Border Background="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}"
+                        CornerRadius="6"
+                        Padding="8,2">
+                  <TextBlock FontSize="11.5"
+                             FontWeight="SemiBold"
+                             Foreground="{DynamicResource VdfAccentTextBrush}"
+                             Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.Right]}" />
+                </Border>
+                <Border Background="{DynamicResource VdfGoodSoftBrush}"
+                        BorderBrush="{DynamicResource VdfGoodBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="8,2"
+                        IsVisible="{Binding SideBySideIsRightBest}">
+                  <TextBlock FontSize="11.5"
+                             FontWeight="Bold"
+                             Foreground="{DynamicResource VdfGoodBrush}"
+                             Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.Row.Best]}" />
+                </Border>
+                <Border Background="{DynamicResource VdfDangerSoftBrush}"
+                        BorderBrush="{DynamicResource VdfDangerBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="8,2"
+                        IsVisible="{Binding SideBySideRightChecked}">
+                  <TextBlock FontSize="11.5"
+                             FontWeight="SemiBold"
+                             Foreground="{DynamicResource VdfDangerBrush}"
+                             Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.MarkedForDeletion]}" />
+                </Border>
+              </StackPanel>
+            </DockPanel>
+
+            <Border Grid.Row="1"
+                    Background="{DynamicResource VdfPreviewCanvasBrush}"
+                    BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    ClipToBounds="True"
+                    MinHeight="240"
+                    ToolTip.Tip="{Binding SideBySideRightPath}">
+              <Grid>
+                <Image Source="{Binding SideBySideRightImage}"
+                       Stretch="Uniform"
+                       DoubleTapped="OnSideBySideRightDoubleTapped" />
+                <Border HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Margin="8"
+                        Padding="8,3"
+                        CornerRadius="6"
+                        Background="{DynamicResource VdfCardBrush}"
+                        BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                        BorderThickness="1"
+                        IsVisible="{Binding SideBySideIsLoadingImages}">
+                  <TextBlock FontSize="11.5"
+                             Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.LoadingPreview]}" />
+                </Border>
+              </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="2" Margin="0,10,0,6" Spacing="2">
+              <TextBlock FontSize="14.5"
+                         FontWeight="SemiBold"
+                         TextTrimming="CharacterEllipsis"
+                         Text="{Binding SideBySideRightFileName}"
+                         ToolTip.Tip="{Binding SideBySideRightPath}" />
+              <ctl:MiddleEllipsisTextBlock FontSize="12"
+                                           Opacity="{DynamicResource VdfTextDim80Opacity}"
+                                           Text="{Binding SideBySideRightFolder}"
+                                           ToolTip.Tip="{Binding SideBySideRightPath}" />
+            </StackPanel>
+
+            <ItemsControl Grid.Row="3"
+                          Margin="0,0,0,8"
+                          ItemsSource="{Binding SideBySideRightChips}"
+                          AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[A11y.Comparer.RightFile]}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="Settings:MetaChip">
+                  <Border Classes="sbs-chip"
+                          Classes.hi="{Binding IsBetter}"
+                          Classes.lo="{Binding IsWorse}">
+                    <TextBlock Text="{Binding Text}" />
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Grid Grid.Row="4" ColumnDefinitions="*,Auto">
+              <Button x:Name="SideBySideKeepRightButton"
+                      Grid.Column="0"
+                      Margin="0,0,8,0"
+                      Classes="solid keep-btn"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center"
+                      Command="{Binding SideBySideKeepRightCommand}"
+                      IsEnabled="{Binding SideBySideHasPair}"
+                      AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.KeepRight]}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.KeepRight]}" />
+                  <Border Classes="sbs-kbd">
+                    <TextBlock Text="2" />
+                  </Border>
+                </StackPanel>
+              </Button>
+              <Button x:Name="SideBySideDeleteRightButton"
+                      Grid.Column="1"
+                      Classes="solid danger-outline-btn"
+                      Command="{Binding SideBySideDeleteRightCommand}"
+                      Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.DeleteThis]}" />
+            </Grid>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <!-- Row 4: Quick-Decision Bar -->
+      <Border Grid.Row="4"
+              Classes="fluent-card"
+              Padding="12,8"
+              IsVisible="{Binding SideBySideHasGroup}">
+        <DockPanel LastChildFill="True">
+          <TextBlock DockPanel.Dock="Right"
+                     VerticalAlignment="Center"
+                     FontSize="11.5"
+                     Opacity="{DynamicResource VdfTextDim80Opacity}"
+                     Text="1 / 2 · Space · N · Ctrl+Z" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="SideBySideKeepBothButton"
+                    Command="{Binding SideBySideKeepBothCommand}"
+                    Padding="12,7"
+                    FontSize="12.5"
+                    AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.KeepBoth]}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.KeepBoth]}" />
+                <Border Classes="sbs-kbd">
+                  <TextBlock Text="Space" />
+                </Border>
+              </StackPanel>
+            </Button>
+            <Button x:Name="SideBySideDeleteBothButton"
+                    Classes="solid danger-outline-btn"
+                    Padding="12,7"
+                    FontSize="12.5"
+                    Command="{Binding SideBySideDeleteBothCommand}"
+                    IsEnabled="{Binding SideBySideHasPair}"
+                    Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.SideBySide.DeleteBoth]}" />
+            <Button x:Name="SideBySideNotAMatchButton"
+                    Command="{Binding SideBySideNotAMatchCommand}"
+                    Padding="12,7"
+                    FontSize="12.5"
+                    AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Comparer.NotAMatch]}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Comparer.NotAMatch]}" />
+                <Border Classes="sbs-kbd">
+                  <TextBlock Text="N" />
+                </Border>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </Grid>
+    </Grid>
 
     <!-- ======== Action bar (appears with checked items) ======== -->
     <Border

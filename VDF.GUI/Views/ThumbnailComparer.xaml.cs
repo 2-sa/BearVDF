@@ -22,6 +22,7 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.Markup.Xaml;
+using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -55,28 +56,52 @@ namespace VDF.GUI.Views {
 				else Dispatcher.UIThread.Post(() => announcer.Announce(message));
 			};
 
-			if (SettingsFile.Instance.UseMica &&
-				RuntimeInformation.IsOSPlatform(OSPlatform.Windows) &&
-				Environment.OSVersion.Version.Build >= 22000) {
-				Background = null;
-				TransparencyLevelHint = new List<WindowTransparencyLevel> { WindowTransparencyLevel.Mica };
-				// Avalonia 12: ExtendClientAreaChromeHints was removed; WindowDecorations.Full
-				// (system chrome) is the default, matching the old PreferSystemChrome behavior.
-				// The tint under the Mica follows the theme, which can change while the window
-				// is open (the setting, or the system switching between light and dark).
-				void UpdateMicaTint() {
-					bool dark = VDF.GUI.Utils.Appearance.IsDarkNow;
-					this.FindControl<ExperimentalAcrylicBorder>("ExperimentalAcrylicBorderBackgroundBlack")!.IsVisible = dark;
-					this.FindControl<ExperimentalAcrylicBorder>("ExperimentalAcrylicBorderBackgroundWhite")!.IsVisible = !dark;
-				}
-				ActualThemeVariantChanged += (_, _) => UpdateMicaTint();
-				UpdateMicaTint();
-			}
-
 			if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux)) {
 				this.FindControl<TextBlock>("TextBlockWindowTitle")!.IsVisible = false;
 			}
 			VDF.GUI.Utils.Appearance.Attach(this);
+
+			void ApplyMicaBackdrop() {
+				bool enableMica = SettingsFile.Instance.UseMica &&
+					!VDF.GUI.Utils.Appearance.HighContrastNow &&
+					RuntimeInformation.IsOSPlatform(OSPlatform.Windows) &&
+					Environment.OSVersion.Version.Build >= 22000;
+				if (this.FindControl<ExperimentalAcrylicBorder>("ExperimentalAcrylicBorderBackgroundBlack") is { } blackAcrylic)
+					blackAcrylic.IsVisible = false;
+				if (this.FindControl<ExperimentalAcrylicBorder>("ExperimentalAcrylicBorderBackgroundWhite") is { } whiteAcrylic)
+					whiteAcrylic.IsVisible = false;
+				if (enableMica) {
+					TransparencyLevelHint = new List<WindowTransparencyLevel> {
+						WindowTransparencyLevel.Mica,
+						WindowTransparencyLevel.AcrylicBlur,
+						WindowTransparencyLevel.None
+					};
+					bool isMicaActive = ActualTransparencyLevel != WindowTransparencyLevel.None;
+					if (isMicaActive)
+						Background = Brushes.Transparent;
+					else
+						ClearValue(BackgroundProperty);
+					Classes.Set("mica-active", isMicaActive);
+				}
+				else {
+					TransparencyLevelHint = new List<WindowTransparencyLevel> { WindowTransparencyLevel.None };
+					ClearValue(BackgroundProperty);
+					Classes.Set("mica-active", false);
+				}
+			}
+			void OnSettingsChanged(object? _, System.ComponentModel.PropertyChangedEventArgs e) {
+				if (e.PropertyName is nameof(SettingsFile.UseMica) or nameof(SettingsFile.AlwaysHighContrast))
+					ApplyMicaBackdrop();
+			}
+			Opened += (_, _) => ApplyMicaBackdrop();
+			PropertyChanged += (_, e) => {
+				if (e.Property == ActualTransparencyLevelProperty)
+					ApplyMicaBackdrop();
+			};
+			ActualThemeVariantChanged += (_, _) => ApplyMicaBackdrop();
+			SettingsFile.Instance.PropertyChanged += OnSettingsChanged;
+			Closed += (_, _) => SettingsFile.Instance.PropertyChanged -= OnSettingsChanged;
+			ApplyMicaBackdrop();
 		}
 		void InitializeComponent() => AvaloniaXamlLoader.Load(this);
 

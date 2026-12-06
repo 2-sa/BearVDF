@@ -76,6 +76,12 @@
                     <x:Double x:Key="VdfTextDim55Opacity">0.55</x:Double>
                     <!-- Placeholder text in an empty field: the theme's own look. -->
                     <x:Double x:Key="VdfPlaceholderOpacity">0.67</x:Double>
+                    <SolidColorBrush x:Key="VdfShellSidebarBrush" Color="#F3F6F5" />
+                    <SolidColorBrush x:Key="VdfShellContentBrush" Color="#FAFCFB" />
+                    <SolidColorBrush x:Key="VdfShellContentMicaBrush" Color="#D9FAFCFB" />
+                    <SolidColorBrush x:Key="VdfCardBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="VdfCardBorderBrush" Color="#DCE3E0" />
+                    <SolidColorBrush x:Key="VdfPreviewCanvasBrush" Color="#EDF2F0" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="VdfGoodBrush" Color="#45B878" />
@@ -129,6 +135,12 @@
                     <x:Double x:Key="VdfTextDim55Opacity">0.55</x:Double>
                     <!-- Placeholder text in an empty field: the theme's own look. -->
                     <x:Double x:Key="VdfPlaceholderOpacity">0.67</x:Double>
+                    <SolidColorBrush x:Key="VdfShellSidebarBrush" Color="#121615" />
+                    <SolidColorBrush x:Key="VdfShellContentBrush" Color="#171C1B" />
+                    <SolidColorBrush x:Key="VdfShellContentMicaBrush" Color="#CC181D1C" />
+                    <SolidColorBrush x:Key="VdfCardBrush" Color="#1D2322" />
+                    <SolidColorBrush x:Key="VdfCardBorderBrush" Color="#313B38" />
+                    <SolidColorBrush x:Key="VdfPreviewCanvasBrush" Color="#101413" />
                 </ResourceDictionary>
                 <!-- High contrast on dark. Held to 7:1 for text (4.5:1 large text and icons) by the contrast guard: no dimmed text at all, tones light enough for the darkest and the tinted surfaces alike, and outlines one can see. -->
                 <ResourceDictionary x:Key="{x:Static utils:VdfThemes.HighContrastDark}">
@@ -193,6 +205,12 @@
                     <SolidColorBrush x:Key="{actipro:ThemeResourceKey PopupBorderBrush}" Color="#B4B8C0" />
                     <SolidColorBrush x:Key="{actipro:ThemeResourceKey ToolTipBorderBrush}" Color="#B4B8C0" />
                     <SolidColorBrush x:Key="{actipro:ThemeResourceKey ProgressBarBorderBrush}" Color="#B4B8C0" />
+                    <SolidColorBrush x:Key="VdfShellSidebarBrush" Color="#000000" />
+                    <SolidColorBrush x:Key="VdfShellContentBrush" Color="#000000" />
+                    <SolidColorBrush x:Key="VdfShellContentMicaBrush" Color="#000000" />
+                    <SolidColorBrush x:Key="VdfCardBrush" Color="#0C0F0E" />
+                    <SolidColorBrush x:Key="VdfCardBorderBrush" Color="#B4B8C0" />
+                    <SolidColorBrush x:Key="VdfPreviewCanvasBrush" Color="#000000" />
                 </ResourceDictionary>
                 <!-- High contrast on light, the counterpart of the above. -->
                 <ResourceDictionary x:Key="{x:Static utils:VdfThemes.HighContrastLight}">
@@ -257,6 +275,12 @@
                     <SolidColorBrush x:Key="{actipro:ThemeResourceKey PopupBorderBrush}" Color="#4A4F5A" />
                     <SolidColorBrush x:Key="{actipro:ThemeResourceKey ToolTipBorderBrush}" Color="#4A4F5A" />
                     <SolidColorBrush x:Key="{actipro:ThemeResourceKey ProgressBarBorderBrush}" Color="#4A4F5A" />
+                    <SolidColorBrush x:Key="VdfShellSidebarBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="VdfShellContentBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="VdfShellContentMicaBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="VdfCardBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="VdfCardBorderBrush" Color="#4A4F5A" />
+                    <SolidColorBrush x:Key="VdfPreviewCanvasBrush" Color="#F4F7F6" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>

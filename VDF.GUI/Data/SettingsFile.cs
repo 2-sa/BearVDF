@@ -236,7 +236,7 @@ namespace VDF.GUI.Data {
 				// after this property and wins on startup).
 				ResultsPreviewWidth = clamped;
 			}
-		} = 100;
+		} = 200;
 		[JsonPropertyName("ExtendedFFToolsLogging")]
 		public bool ExtendedFFToolsLogging {
 			get;
@@ -416,7 +416,7 @@ namespace VDF.GUI.Data {
 		public bool UseMica {
 			get;
 			set => this.RaiseAndSetIfChanged(ref field, value);
-		} = false;
+		} = true;
 		[JsonPropertyName("ThemeMode")]
 		public ThemeMode ThemeMode {
 			get;
@@ -570,7 +570,7 @@ namespace VDF.GUI.Data {
 		public double ResultsPreviewWidth {
 			get;
 			set => this.RaiseAndSetIfChanged(ref field, Math.Clamp(value, 56, 1600));
-		} = 160;
+		} = 220;
 		/// <summary>
 		/// Show and use the date a file was last modified instead of the date it was created.
 		/// Copying or downloading a file sets its creation date to that moment; the modified
@@ -586,6 +586,16 @@ namespace VDF.GUI.Data {
 			get;
 			set => this.RaiseAndSetIfChanged(ref field, value);
 		}
+		[JsonPropertyName("ResultsSideBySideMode")]
+		public bool ResultsSideBySideMode {
+			get;
+			set => this.RaiseAndSetIfChanged(ref field, value);
+		} = false;
+		[JsonPropertyName("ResultsSideBySideAutoAdvance")]
+		public bool ResultsSideBySideAutoAdvance {
+			get;
+			set => this.RaiseAndSetIfChanged(ref field, value);
+		} = true;
 		[JsonPropertyName("ThumbnailDoubleClickAction")]
 		public ThumbnailDoubleClickAction ThumbnailDoubleClickAction {
 			get;

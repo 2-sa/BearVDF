@@ -65,24 +65,6 @@ namespace VDF.GUI.Views {
 			ApplicationHelpers.CurrentApplicationLifetime.Exit += MainWindow_Exit;
 			ApplicationHelpers.CurrentApplicationLifetime.ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-			if (SettingsFile.Instance.UseMica &&
-				RuntimeInformation.IsOSPlatform(OSPlatform.Windows) &&
-				Environment.OSVersion.Version.Build >= 22000) {
-				Background = null;
-				TransparencyLevelHint = new List<WindowTransparencyLevel> { WindowTransparencyLevel.Mica };
-				// Avalonia 12: ExtendClientAreaChromeHints was removed; WindowDecorations.Full
-				// (system chrome) is the default, matching the old PreferSystemChrome behavior.
-				// The tint under the Mica follows the theme, which can change while the window
-				// is open (the setting, or the system switching between light and dark).
-				void UpdateMicaTint() {
-					bool dark = Utils.Appearance.IsDarkNow;
-					this.FindControl<ExperimentalAcrylicBorder>("ExperimentalAcrylicBorderBackgroundBlack")!.IsVisible = dark;
-					this.FindControl<ExperimentalAcrylicBorder>("ExperimentalAcrylicBorderBackgroundWhite")!.IsVisible = !dark;
-				}
-				ActualThemeVariantChanged += (_, _) => UpdateMicaTint();
-				UpdateMicaTint();
-			}
-
 			// GNOME (and other Linux compositors) keep their server-side title bar even when
 			// ExtendClientAreaToDecorationsHint is set, so VDF's own centered title rendered a
 			// second time just below the decoration (#798). Fall back to native decorations on
@@ -97,6 +79,46 @@ namespace VDF.GUI.Views {
 
 			// Theme, and everything else that follows the system, for the whole application.
 			Utils.Appearance.Attach(this);
+
+			void ApplyMicaBackdrop() {
+				bool enableMica = SettingsFile.Instance.UseMica &&
+					!Utils.Appearance.HighContrastNow &&
+					RuntimeInformation.IsOSPlatform(OSPlatform.Windows) &&
+					Environment.OSVersion.Version.Build >= 22000;
+				if (this.FindControl<ExperimentalAcrylicBorder>("ExperimentalAcrylicBorderBackgroundBlack") is { } blackAcrylic)
+					blackAcrylic.IsVisible = false;
+				if (this.FindControl<ExperimentalAcrylicBorder>("ExperimentalAcrylicBorderBackgroundWhite") is { } whiteAcrylic)
+					whiteAcrylic.IsVisible = false;
+				if (enableMica) {
+					TransparencyLevelHint = new List<WindowTransparencyLevel> {
+						WindowTransparencyLevel.Mica,
+						WindowTransparencyLevel.AcrylicBlur,
+						WindowTransparencyLevel.None
+					};
+					bool isMicaActive = ActualTransparencyLevel != WindowTransparencyLevel.None;
+					if (isMicaActive)
+						Background = Brushes.Transparent;
+					else
+						ClearValue(BackgroundProperty);
+					Classes.Set("mica-active", isMicaActive);
+				}
+				else {
+					TransparencyLevelHint = new List<WindowTransparencyLevel> { WindowTransparencyLevel.None };
+					ClearValue(BackgroundProperty);
+					Classes.Set("mica-active", false);
+				}
+			}
+			Opened += (_, _) => ApplyMicaBackdrop();
+			PropertyChanged += (_, e) => {
+				if (e.Property == ActualTransparencyLevelProperty)
+					ApplyMicaBackdrop();
+			};
+			ActualThemeVariantChanged += (_, _) => ApplyMicaBackdrop();
+			SettingsFile.Instance.PropertyChanged += (_, e) => {
+				if (e.PropertyName is nameof(SettingsFile.UseMica) or nameof(SettingsFile.AlwaysHighContrast))
+					ApplyMicaBackdrop();
+			};
+			ApplyMicaBackdrop();
 
 			// The settings page has no Save button anymore ("Settings save instantly"):
 			// persist any settings change debounced, plus the folder/filter lists.

@@ -169,6 +169,7 @@ namespace VDF.GUI.ViewModels {
 				ResultsScrollToRow?.Invoke(target, a.ViewportOffsetY);
 			if (ResultsFocusKeeper.FindFocusTarget(focusedRow, focusedIndex, result.Rows) is { } focusTarget)
 				ResultsFocusRow?.Invoke(focusTarget);
+			SyncSideBySideAfterRebuild();
 		}
 
 		/// <summary>Refreshes the results list after filter/sort/list changes.</summary>
