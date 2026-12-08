@@ -161,6 +161,10 @@ namespace VDF.GUI.ViewModels {
 			ResultsRows.Clear();
 			ResultsRows.AddRange(result.Rows);
 			this.RaisePropertyChanged(nameof(ResultsShowClipOffsetColumn));
+			this.RaisePropertyChanged(nameof(ResultsGroupCount));
+			this.RaisePropertyChanged(nameof(HasResultsGroups));
+			this.RaisePropertyChanged(nameof(ResultsGroupBadgeText));
+			this.RaisePropertyChanged(nameof(ResultsSummaryText));
 			// The rebuild replaced every row object while the ScrollViewer kept its pixel
 			// offset — without restoring the anchor, deleting groups dumps the user at a
 			// random position in the list. The anchor row returns to its captured viewport
@@ -171,6 +175,11 @@ namespace VDF.GUI.ViewModels {
 				ResultsFocusRow?.Invoke(focusTarget);
 			SyncSideBySideAfterRebuild();
 		}
+
+		public int ResultsGroupCount => resultsGroups.Count;
+		public bool HasResultsGroups => resultsGroups.Count > 0;
+		public string ResultsGroupBadgeText => resultsGroups.Count.ToString();
+		public string ResultsSummaryText => string.Format(App.Lang["Results.Header.Summary"], resultsGroups.Count, Duplicates.Count);
 
 		/// <summary>Refreshes the results list after filter/sort/list changes.</summary>
 		internal void RefreshResultsView() => RebuildResultsList();

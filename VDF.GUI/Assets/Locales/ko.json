@@ -906,5 +906,14 @@
 	"Results.SideBySide.FeedbackMarkedLeft": "왼쪽 파일을 삭제 대상으로 표시했습니다",
 	"Results.SideBySide.FeedbackMarkedRight": "오른쪽 파일을 삭제 대상으로 표시했습니다",
 	"Settings.Row.SideBySideDefault.Title": "나란히 검토 모드",
-	"Settings.Row.SideBySideDefault.Desc": "중복 항목을 큰 나란히 이미지로 보고 원클릭 유지/삭제 및 자동 넘김으로 검토합니다."
+	"Settings.Row.SideBySideDefault.Desc": "중복 항목을 큰 나란히 이미지로 보고 원클릭 유지/삭제 및 자동 넘김으로 검토합니다.",
+	"Setup.HeroSubtitle": "미디어 폴더와 감지 프로필을 선택한 다음 검색을 시작하세요.",
+	"Shell.QuickTheme": "밝은/어두운 테마 전환",
+	"Results.Header.Title": "중복 결과",
+	"Results.Header.Summary": "{0}개 그룹 · {1}개 파일",
+	"Scan.Card.Elapsed": "경과 시간",
+	"Scan.Card.Remaining": "남은 시간",
+	"Scan.Card.CurrentFile": "현재 파일",
+	"Scan.Card.Drives": "드라이브 활동",
+	"Scan.Card.Activity": "실시간 활동"
 }

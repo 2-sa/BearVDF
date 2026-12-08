@@ -19,17 +19,15 @@ using ActiproSoftware.UI.Avalonia.Themes.Generation;
 
 namespace VDF.GUI.Utils {
 	/// <summary>
-	/// The default ActiPro color palette plus VDF's teal-green accent ramp (redesign
-	/// locked decision 12). The ramp is generated from the mockup accent #34B39C as
-	/// midtone, so the dark theme lands on the mockup's #34B39C-ish accent and the
-	/// light theme on its darker counterpart.
+	/// The default ActiPro color palette plus BearVDF Studio's sapphire cobalt accent ramp.
+	/// The ramp is generated from #3B82F6 so Light, Dark, and High Contrast surfaces align cleanly.
 	/// </summary>
 	public sealed class VdfColorPaletteFactory : DefaultColorPaletteFactory {
-		public const string AccentRampName = "VdfTeal";
+		public const string AccentRampName = "VdfSapphire";
 
 		public override ColorPalette Create() {
 			ColorPalette palette = base.Create();
-			palette.Ramps.Add(CreateColorRamp(AccentRampName, isNeutral: false, UIColor.Parse("#34B39C")));
+			palette.Ramps.Add(CreateColorRamp(AccentRampName, isNeutral: false, UIColor.Parse("#3B82F6")));
 			return palette;
 		}
 	}

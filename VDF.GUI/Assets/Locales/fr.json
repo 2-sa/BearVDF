@@ -906,5 +906,14 @@
 	"Results.SideBySide.FeedbackMarkedLeft": "Fichier de gauche marqué pour suppression",
 	"Results.SideBySide.FeedbackMarkedRight": "Fichier de droite marqué pour suppression",
 	"Settings.Row.SideBySideDefault.Title": "Mode de révision côte à côte",
-	"Settings.Row.SideBySideDefault.Desc": "Examinez les doublons en grand format côte à côte avec sélection en un clic et avance automatique."
+	"Settings.Row.SideBySideDefault.Desc": "Examinez les doublons en grand format côte à côte avec sélection en un clic et avance automatique.",
+	"Setup.HeroSubtitle": "Choisissez les dossiers multimédias et le profil de détection, puis lancez l’analyse.",
+	"Shell.QuickTheme": "Basculer entre le thème clair et sombre",
+	"Results.Header.Title": "Résultats des doublons",
+	"Results.Header.Summary": "{0} groupes · {1} fichiers",
+	"Scan.Card.Elapsed": "Écoulé",
+	"Scan.Card.Remaining": "Restant",
+	"Scan.Card.CurrentFile": "Fichier en cours",
+	"Scan.Card.Drives": "Activité des lecteurs",
+	"Scan.Card.Activity": "Activité en direct"
 }

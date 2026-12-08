@@ -906,5 +906,14 @@
 	"Results.SideBySide.FeedbackMarkedLeft": "Marked left file for deletion",
 	"Results.SideBySide.FeedbackMarkedRight": "Marked right file for deletion",
 	"Settings.Row.SideBySideDefault.Title": "Side-by-Side review mode",
-	"Settings.Row.SideBySideDefault.Desc": "Review duplicates as large side-by-side images with one-click keep/delete and auto-advance."
+	"Settings.Row.SideBySideDefault.Desc": "Review duplicates as large side-by-side images with one-click keep/delete and auto-advance.",
+	"Setup.HeroSubtitle": "Choose media folders and a detection profile, then start scanning.",
+	"Shell.QuickTheme": "Switch light or dark theme",
+	"Results.Header.Title": "Duplicate Results",
+	"Results.Header.Summary": "{0} groups · {1} files",
+	"Scan.Card.Elapsed": "Elapsed",
+	"Scan.Card.Remaining": "Remaining",
+	"Scan.Card.CurrentFile": "Current file",
+	"Scan.Card.Drives": "Drive activity",
+	"Scan.Card.Activity": "Live activity"
 }

@@ -906,5 +906,14 @@
 	"Results.SideBySide.FeedbackMarkedLeft": "Linke Datei zum Löschen markiert",
 	"Results.SideBySide.FeedbackMarkedRight": "Rechte Datei zum Löschen markiert",
 	"Settings.Row.SideBySideDefault.Title": "Nebeneinander-Prüfmodus",
-	"Settings.Row.SideBySideDefault.Desc": "Duplikate als große Bilder nebeneinander mit Ein-Klick-Auswahl und Auto-Weiter prüfen."
+	"Settings.Row.SideBySideDefault.Desc": "Duplikate als große Bilder nebeneinander mit Ein-Klick-Auswahl und Auto-Weiter prüfen.",
+	"Setup.HeroSubtitle": "Medienordner und Erkennungsprofil wählen und Scan starten.",
+	"Shell.QuickTheme": "Zwischen hellem und dunklem Design wechseln",
+	"Results.Header.Title": "Duplikat-Ergebnisse",
+	"Results.Header.Summary": "{0} Gruppen · {1} Dateien",
+	"Scan.Card.Elapsed": "Verstrichen",
+	"Scan.Card.Remaining": "Verbleibend",
+	"Scan.Card.CurrentFile": "Aktuelle Datei",
+	"Scan.Card.Drives": "Laufwerksaktivität",
+	"Scan.Card.Activity": "Live-Aktivität"
 }

@@ -16,12 +16,12 @@
     xmlns:vm="clr-namespace:VDF.GUI.ViewModels;assembly=VDF.GUI"
     x:DataType="vm:MainWindowVM"
     x:Name="MainWindow"
-    Width="1240"
-    Height="820"
+    Width="1260"
+    Height="840"
     MinWidth="750"
     MinHeight="450"
-    d:DesignHeight="750"
-    d:DesignWidth="1100"
+    d:DesignHeight="800"
+    d:DesignWidth="1200"
     BorderBrush="{DynamicResource VdfCardBorderBrush}"
     BorderThickness="1"
     ExtendClientAreaToDecorationsHint="True"
@@ -45,10 +45,10 @@
         <Style Selector="Button.hyperlink">
             <Setter Property="Template">
                 <ControlTemplate>
-                    <TextBlock Text="{TemplateBinding Content}" TextDecorations="Underline">
+                    <TextBlock Text="{TemplateBinding Content}" Foreground="{DynamicResource VdfAccentTextBrush}" TextDecorations="Underline">
                         <TextBlock.Styles>
                             <Style Selector="TextBlock:pointerover">
-                                <Setter Property="Foreground" Value="{actipro:ThemeResource ControlBackgroundBrushEmphasizedAccent}" />
+                                <Setter Property="Opacity" Value="0.82" />
                             </Style>
                         </TextBlock.Styles>
                     </TextBlock>
@@ -59,291 +59,368 @@
         </Style>
     </Window.Styles>
 
-    <!-- Wraps everything, so that it is an ancestor of whatever has keyboard focus (see AnnouncerHost). -->
+    <!-- Wraps everything so announcements reach Narrator / NVDA regardless of focus -->
     <ctl:AnnouncerHost x:Name="Announcer">
-    <Grid RowDefinitions="Auto,*">
-        <controls:ExperimentalAcrylicBorder
-            x:Name="ExperimentalAcrylicBorderBackgroundWhite"
-            Grid.RowSpan="2"
-            IsHitTestVisible="False"
-            IsVisible="False">
-            <controls:ExperimentalAcrylicBorder.Material>
-                <media:ExperimentalAcrylicMaterial BackgroundSource="Digger" TintColor="White" />
-            </controls:ExperimentalAcrylicBorder.Material>
-        </controls:ExperimentalAcrylicBorder>
-        <controls:ExperimentalAcrylicBorder
-            x:Name="ExperimentalAcrylicBorderBackgroundBlack"
-            Grid.RowSpan="2"
-            IsHitTestVisible="False"
-            IsVisible="False">
-            <controls:ExperimentalAcrylicBorder.Material>
-                <media:ExperimentalAcrylicMaterial BackgroundSource="Digger" TintColor="Black" />
-            </controls:ExperimentalAcrylicBorder.Material>
-        </controls:ExperimentalAcrylicBorder>
-
-        <!-- Custom Titlebar Strip (kept light so Windows 11 Mica shines across the header + sidebar) -->
-        <Grid Grid.Row="0" Height="32">
-            <TextBlock
-                x:Name="TextBlockWindowTitle"
-                Margin="14,0,0,0"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                FontSize="12.5"
-                FontWeight="SemiBold"
+        <Grid ColumnDefinitions="232,*">
+            <controls:ExperimentalAcrylicBorder
+                x:Name="ExperimentalAcrylicBorderBackgroundWhite"
+                Grid.ColumnSpan="2"
                 IsHitTestVisible="False"
-                Text="{Binding #MainWindow.Title}" />
-            <StackPanel
-                x:Name="TitlebarNav"
-                Height="30"
-                Margin="0,0,190,0"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Center"
-                Orientation="Horizontal"
-                IsHitTestVisible="False" />
-        </Grid>
+                IsVisible="False">
+                <controls:ExperimentalAcrylicBorder.Material>
+                    <media:ExperimentalAcrylicMaterial BackgroundSource="Digger" TintColor="White" />
+                </controls:ExperimentalAcrylicBorder.Material>
+            </controls:ExperimentalAcrylicBorder>
+            <controls:ExperimentalAcrylicBorder
+                x:Name="ExperimentalAcrylicBorderBackgroundBlack"
+                Grid.ColumnSpan="2"
+                IsHitTestVisible="False"
+                IsVisible="False">
+                <controls:ExperimentalAcrylicBorder.Material>
+                    <media:ExperimentalAcrylicMaterial BackgroundSource="Digger" TintColor="Black" />
+                </controls:ExperimentalAcrylicBorder.Material>
+            </controls:ExperimentalAcrylicBorder>
 
-        <!-- Windows 11 NavigationView Shell: Left Sidebar + Rounded Content Pane -->
-        <Grid Grid.Row="1" ColumnDefinitions="206,*">
-            <Border Grid.Column="0" Classes="shell-sidebar" Padding="10,12,10,14">
+            <!-- ======== Left Full-Height Studio NavigationView Rail ======== -->
+            <Border Grid.Column="0" Classes="shell-sidebar" Padding="12,14,12,14">
                 <DockPanel LastChildFill="True">
-                    <!-- Bottom Sidebar Status Card -->
-                    <Border DockPanel.Dock="Bottom" Classes="fluent-card" Padding="11,9" Margin="2,10,2,0">
-                        <StackPanel Spacing="3">
-                            <TextBlock
-                                FontSize="12"
-                                FontWeight="SemiBold"
-                                TextWrapping="Wrap"
-                                Text="{Binding DatabaseInfoText}" />
-                            <TextBlock
-                                FontSize="11.5"
-                                Opacity="{DynamicResource VdfTextSecondaryOpacity}"
-                                TextWrapping="Wrap"
-                                IsVisible="{Binding Source={x:Static Settings:SettingsFile.Instance}, Path=RememberDeletedContent}"
-                                Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.RememberingDeletedOn]}" />
-                            <TextBlock
-                                FontSize="11.5"
-                                Opacity="{DynamicResource VdfTextSecondaryOpacity}"
-                                TextWrapping="Wrap"
-                                IsVisible="{Binding Source={x:Static Settings:SettingsFile.Instance}, Path=!RememberDeletedContent}"
-                                Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.RememberingDeletedOff]}" />
+
+                    <!-- Bottom Footer: Quick Theme Toggle + Status Card -->
+                    <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,12,0,0">
+                        <Button
+                            Classes="fluent-nav"
+                            AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Shell.QuickTheme]}"
+                            Command="{Binding ToggleQuickThemeCommand}">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <PathIcon Grid.Column="0" Width="15" Height="15"
+                                          Data="M10,2 A8,8 0 1 0 10,18 A8,8 0 1 0 10,2 Z M10,4 A6,6 0 0 1 10,16 Z" />
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis"
+                                           Text="{Binding Source={x:Static local:App.Lang}, Path=[Shell.QuickTheme]}" />
+                            </Grid>
+                        </Button>
+
+                        <Border Classes="studio-inset" Padding="12,10">
+                            <StackPanel Spacing="4">
+                                <TextBlock
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    TextWrapping="Wrap"
+                                    Text="{Binding DatabaseInfoText}" />
+                                <TextBlock
+                                    FontSize="11.5"
+                                    Opacity="{DynamicResource VdfTextSecondaryOpacity}"
+                                    TextWrapping="Wrap"
+                                    IsVisible="{Binding Source={x:Static Settings:SettingsFile.Instance}, Path=RememberDeletedContent}"
+                                    Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.RememberingDeletedOn]}" />
+                                <TextBlock
+                                    FontSize="11.5"
+                                    Opacity="{DynamicResource VdfTextSecondaryOpacity}"
+                                    TextWrapping="Wrap"
+                                    IsVisible="{Binding Source={x:Static Settings:SettingsFile.Instance}, Path=!RememberDeletedContent}"
+                                    Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.RememberingDeletedOff]}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Top Brand Identity + Primary Navigation Items -->
+                    <StackPanel Spacing="16">
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="4,4,4,2">
+                            <Border Width="32" Height="32" CornerRadius="9"
+                                    Background="{DynamicResource VdfPrimaryButtonBrush}">
+                                <PathIcon Width="16" Height="16"
+                                          Foreground="{DynamicResource VdfPrimaryButtonForeground}"
+                                          Data="M3,4 H11 V12 H3 Z M9,8 H17 V16 H9 Z" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Spacing="1">
+                                <TextBlock FontSize="14.5" FontWeight="Bold" Text="BearVDF" />
+                                <TextBlock FontSize="11" Opacity="{DynamicResource VdfTextDim80Opacity}"
+                                           Text="{Binding Source={x:Static utils:VersionInfo.ShortDisplay}}" />
+                            </StackPanel>
                         </StackPanel>
-                    </Border>
 
-                    <!-- Primary Navigation Items -->
-                    <StackPanel Spacing="4">
-                        <Button
-                            Classes="fluent-nav"
-                            Classes.active="{Binding IsShellMainVisible}"
-                            AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Shell.Scanner]}"
-                            Command="{Binding ShowShellViewCommand}"
-                            CommandParameter="Main">
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <PathIcon Width="15" Height="15" Data="M3,3 H9 V9 H3 Z M11,3 H17 V9 H11 Z M3,11 H9 V17 H3 Z M11,11 H17 V17 H11 Z" />
-                                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Shell.Scanner]}" />
-                            </StackPanel>
-                        </Button>
+                        <StackPanel Spacing="4">
+                            <!-- Scanner -->
+                            <Button
+                                Classes="fluent-nav"
+                                Classes.active="{Binding IsShellMainVisible}"
+                                AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Shell.Scanner]}"
+                                Command="{Binding ShowShellViewCommand}"
+                                CommandParameter="Main">
+                                <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="9">
+                                    <Border Grid.Column="0" Classes="nav-pill" />
+                                    <PathIcon Grid.Column="1" Width="15" Height="15"
+                                              Data="M3,3 H9 V9 H3 Z M11,3 H17 V9 H11 Z M3,11 H9 V17 H3 Z M11,11 H17 V17 H11 Z" />
+                                    <TextBlock Grid.Column="2" VerticalAlignment="Center"
+                                               Text="{Binding Source={x:Static local:App.Lang}, Path=[Shell.Scanner]}" />
+                                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                        <Border Classes="studio-badge"
+                                                Background="{DynamicResource VdfCardSubtleBrush}"
+                                                BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                                                BorderThickness="1"
+                                                IsVisible="{Binding IsReviewState}">
+                                            <TextBlock FontSize="11" FontWeight="Bold"
+                                                       Foreground="{DynamicResource VdfAccentTextBrush}"
+                                                       Text="{Binding ResultsGroupBadgeText}" />
+                                        </Border>
+                                        <Border Classes="studio-badge"
+                                                Background="{DynamicResource VdfCardSubtleBrush}"
+                                                BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                                                BorderThickness="1"
+                                                IsVisible="{Binding IsScanningState}">
+                                            <TextBlock FontSize="11" FontWeight="Bold"
+                                                       Foreground="{DynamicResource VdfAccentTextBrush}"
+                                                       Text="{Binding ScanProgressPercentText}" />
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                            </Button>
 
-                        <Button
-                            Classes="fluent-nav"
-                            IsVisible="{Binding ShowNavNewScan}"
-                            AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Shell.NewScan]}"
-                            Command="{Binding NewScanCommand}">
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <PathIcon Width="15" Height="15" Data="M9,3 H11 V9 H17 V11 H11 V17 H9 V11 H3 V9 H9 Z" />
-                                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Shell.NewScan]}" />
-                            </StackPanel>
-                        </Button>
+                            <!-- New Scan (NewScanNavlinkTests expects single Command={Binding NewScanCommand} without CommandParameter) -->
+                            <Button
+                                Classes="fluent-nav"
+                                IsVisible="{Binding ShowNavNewScan}"
+                                AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Shell.NewScan]}"
+                                Command="{Binding NewScanCommand}">
+                                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="9">
+                                    <Border Grid.Column="0" Classes="nav-pill" />
+                                    <PathIcon Grid.Column="1" Width="15" Height="15"
+                                              Data="M9,3 H11 V9 H17 V11 H11 V17 H9 V11 H3 V9 H9 Z" />
+                                    <TextBlock Grid.Column="2" VerticalAlignment="Center"
+                                               Text="{Binding Source={x:Static local:App.Lang}, Path=[Shell.NewScan]}" />
+                                </Grid>
+                            </Button>
 
-                        <Button
-                            Classes="fluent-nav"
-                            Classes.active="{Binding IsShellLogVisible}"
-                            AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tab.Log]}"
-                            Command="{Binding ShowShellViewCommand}"
-                            CommandParameter="Log">
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <PathIcon Width="15" Height="15" Data="M3,4 H17 V6 H3 Z M3,9 H17 V11 H3 Z M3,14 H13 V16 H3 Z" />
-                                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tab.Log]}" />
-                            </StackPanel>
-                        </Button>
+                            <!-- Log -->
+                            <Button
+                                Classes="fluent-nav"
+                                Classes.active="{Binding IsShellLogVisible}"
+                                AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tab.Log]}"
+                                Command="{Binding ShowShellViewCommand}"
+                                CommandParameter="Log">
+                                <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="9">
+                                    <Border Grid.Column="0" Classes="nav-pill" />
+                                    <PathIcon Grid.Column="1" Width="15" Height="15"
+                                              Data="M3,4 H17 V6 H3 Z M3,9 H17 V11 H3 Z M3,14 H13 V16 H3 Z" />
+                                    <TextBlock Grid.Column="2" VerticalAlignment="Center"
+                                               Text="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tab.Log]}" />
+                                    <Border Grid.Column="3" Classes="studio-badge"
+                                            Background="{DynamicResource VdfWarnSoftBrush}"
+                                            BorderBrush="{DynamicResource VdfWarnBorderBrush}"
+                                            BorderThickness="1"
+                                            IsVisible="{Binding HasLogAlerts}">
+                                        <TextBlock FontSize="11" FontWeight="Bold"
+                                                   Foreground="{DynamicResource VdfWarnBrush}"
+                                                   Text="{Binding LogAlertBadgeText}" />
+                                    </Border>
+                                </Grid>
+                            </Button>
 
-                        <Button
-                            Classes="fluent-nav"
-                            Classes.active="{Binding IsShellSettingsVisible}"
-                            AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tab.Settings]}"
-                            Command="{Binding ShowShellViewCommand}"
-                            CommandParameter="Settings">
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <PathIcon Width="15" Height="15" Data="F0 M12,8.6 A3.4,3.4 0 1 0 12,15.4 A3.4,3.4 0 1 0 12,8.6 Z M19.43,12.98 C19.47,12.66 19.5,12.34 19.5,12 C19.5,11.66 19.47,11.34 19.43,11.02 L21.54,9.37 C21.73,9.22 21.78,8.95 21.66,8.73 L19.66,5.27 C19.54,5.05 19.27,4.96 19.05,5.05 L16.56,6.05 C16.04,5.66 15.48,5.32 14.87,5.07 L14.49,2.42 C14.46,2.18 14.25,2 14,2 L10,2 C9.75,2 9.54,2.18 9.51,2.42 L9.13,5.07 C8.52,5.32 7.96,5.66 7.44,6.05 L4.95,5.05 C4.73,4.96 4.46,5.05 4.34,5.27 L2.34,8.73 C2.21,8.95 2.27,9.22 2.46,9.37 L4.57,11.02 C4.53,11.34 4.5,11.67 4.5,12 C4.5,12.33 4.53,12.66 4.57,12.98 L2.46,14.63 C2.27,14.78 2.21,15.05 2.34,15.27 L4.34,18.73 C4.46,18.95 4.73,19.03 4.95,18.95 L7.44,17.95 C7.96,18.34 8.52,18.68 9.13,18.93 L9.51,21.58 C9.54,21.82 9.75,22 10,22 L14,22 C14.25,22 14.46,21.82 14.49,21.58 L14.87,18.93 C15.48,18.68 16.04,18.34 16.56,17.95 L19.05,18.95 C19.27,19.04 19.54,18.95 19.66,18.73 L21.66,15.27 C21.78,15.05 21.73,14.78 21.54,14.63 L19.43,12.98 Z" />
-                                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tab.Settings]}" />
-                            </StackPanel>
-                        </Button>
+                            <!-- Settings -->
+                            <Button
+                                Classes="fluent-nav"
+                                Classes.active="{Binding IsShellSettingsVisible}"
+                                AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tab.Settings]}"
+                                Command="{Binding ShowShellViewCommand}"
+                                CommandParameter="Settings">
+                                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="9">
+                                    <Border Grid.Column="0" Classes="nav-pill" />
+                                    <PathIcon Grid.Column="1" Width="15" Height="15"
+                                              Data="F0 M12,8.6 A3.4,3.4 0 1 0 12,15.4 A3.4,3.4 0 1 0 12,8.6 Z M19.43,12.98 C19.47,12.66 19.5,12.34 19.5,12 C19.5,11.66 19.47,11.34 19.43,11.02 L21.54,9.37 C21.73,9.22 21.78,8.95 21.66,8.73 L19.66,5.27 C19.54,5.05 19.27,4.96 19.05,5.05 L16.56,6.05 C16.04,5.66 15.48,5.32 14.87,5.07 L14.49,2.42 C14.46,2.18 14.25,2 14,2 L10,2 C9.75,2 9.54,2.18 9.51,2.42 L9.13,5.07 C8.52,5.32 7.96,5.66 7.44,6.05 L4.95,5.05 C4.73,4.96 4.46,5.05 4.34,5.27 L2.34,8.73 C2.21,8.95 2.27,9.22 2.46,9.37 L4.57,11.02 C4.53,11.34 4.5,11.67 4.5,12 C4.5,12.33 4.53,12.66 4.57,12.98 L2.46,14.63 C2.27,14.78 2.21,15.05 2.34,15.27 L4.34,18.73 C4.46,18.95 4.73,19.03 4.95,18.95 L7.44,17.95 C7.96,18.34 8.52,18.68 9.13,18.93 L9.51,21.58 C9.54,21.82 9.75,22 10,22 L14,22 C14.25,22 14.46,21.82 14.49,21.58 L14.87,18.93 C15.48,18.68 16.04,18.34 16.56,17.95 L19.05,18.95 C19.27,19.04 19.54,18.95 19.66,18.73 L21.66,15.27 C21.78,15.05 21.73,14.78 21.54,14.63 L19.43,12.98 Z" />
+                                    <TextBlock Grid.Column="2" VerticalAlignment="Center"
+                                               Text="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tab.Settings]}" />
+                                </Grid>
+                            </Button>
 
-                        <Border Height="1" Margin="6,6" Background="{DynamicResource VdfCardBorderBrush}" />
+                            <Border Height="1" Margin="6,6" Background="{DynamicResource VdfCardBorderBrush}" />
 
-                        <!-- More (⋯) overflow: database maintenance, export/import, blacklist, About -->
-                        <Button
-                            Classes="fluent-nav"
-                            AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Shell.MoreMenu]}"
-                            ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[Shell.MoreMenu]}">
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <TextBlock FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Text="⋯" />
-                                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Shell.MoreMenu]}" />
-                            </StackPanel>
-                            <Button.Flyout>
-                                <MenuFlyout Placement="RightEdgeAlignedTop">
-                                    <MenuItem
-                                        Command="{Binding StartScanCommand}"
-                                        CommandParameter="CompareOnly"
-                                        Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Command.Rescan]}"
-                                        ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tooltip.Rescan]}"
-                                        IsEnabled="{Binding IsReadyToCompare}"
-                                        IsVisible="{Binding IsReviewState}" />
-                                    <MenuItem
-                                        Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ExportScanResults]}"
-                                        IsVisible="{Binding !!Duplicates.Count}">
+                            <!-- More Overflow Menu (all database / export / blacklist / about commands) -->
+                            <Button
+                                Classes="fluent-nav"
+                                AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Shell.MoreMenu]}"
+                                ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[Shell.MoreMenu]}">
+                                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="9">
+                                    <Border Grid.Column="0" Classes="nav-pill" />
+                                    <PathIcon Grid.Column="1" Width="15" Height="15"
+                                              Data="M4,9 H7 V12 H4 Z M8.5,9 H11.5 V12 H8.5 Z M13,9 H16 V12 H13 Z" />
+                                    <TextBlock Grid.Column="2" VerticalAlignment="Center"
+                                               Text="{Binding Source={x:Static local:App.Lang}, Path=[Shell.MoreMenu]}" />
+                                </Grid>
+                                <Button.Flyout>
+                                    <MenuFlyout Placement="RightEdgeAlignedTop">
                                         <MenuItem
-                                            Command="{Binding ExportScanResultsCommand}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ExportScanResults.Json]}" />
+                                            Command="{Binding StartScanCommand}"
+                                            CommandParameter="CompareOnly"
+                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Command.Rescan]}"
+                                            ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tooltip.Rescan]}"
+                                            IsEnabled="{Binding IsReadyToCompare}"
+                                            IsVisible="{Binding IsReviewState}" />
                                         <MenuItem
-                                            Command="{Binding ExportScanResultsPrettyCommand}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ExportScanResults.JsonPretty]}" />
+                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ExportScanResults]}"
+                                            IsVisible="{Binding !!Duplicates.Count}">
+                                            <MenuItem
+                                                Command="{Binding ExportScanResultsCommand}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ExportScanResults.Json]}" />
+                                            <MenuItem
+                                                Command="{Binding ExportScanResultsPrettyCommand}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ExportScanResults.JsonPretty]}" />
+                                            <MenuItem
+                                                Command="{Binding ExportScanResultsToFileCommand}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ExportScanResults.WithThumbnails]}" />
+                                            <MenuItem
+                                                Command="{Binding ExportScanResultsToCsvCommand}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ExportScanResults.Csv]}" />
+                                        </MenuItem>
                                         <MenuItem
-                                            Command="{Binding ExportScanResultsToFileCommand}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ExportScanResults.WithThumbnails]}" />
-                                        <MenuItem
-                                            Command="{Binding ExportScanResultsToCsvCommand}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ExportScanResults.Csv]}" />
-                                    </MenuItem>
-                                    <MenuItem
-                                        Command="{Binding ImportScanResultsFromFileCommand}"
-                                        Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ImportScanResults]}"
-                                        IsEnabled="{Binding !IsScanning}" />
-                                    <Separator />
-                                    <MenuItem
-                                        Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.Database]}"
-                                        IsEnabled="{Binding !IsScanning}">
-                                        <MenuItem
-                                            Command="{Binding CleanDatabaseCommand}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.Cleanup]}"
-                                            ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tooltip.CleanDatabase]}" />
-                                        <MenuItem
-                                            Command="{Binding PruneGhostEntriesCommand}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.PruneGhostEntries]}"
-                                            ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tooltip.PruneGhostEntries]}" />
-                                        <MenuItem
-                                            Command="{Binding EditDataBaseCommand}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[Dialog.EditEllipsis]}" />
-                                        <MenuItem
-                                            Command="{Binding RelocateDatabaseFilesCommand}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.RelocateFiles]}" />
+                                            Command="{Binding ImportScanResultsFromFileCommand}"
+                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ImportScanResults]}"
+                                            IsEnabled="{Binding !IsScanning}" />
                                         <Separator />
                                         <MenuItem
-                                            Command="{Binding ExportDataBaseToJsonCommand}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.ExportJson]}" />
+                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.Database]}"
+                                            IsEnabled="{Binding !IsScanning}">
+                                            <MenuItem
+                                                Command="{Binding CleanDatabaseCommand}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.Cleanup]}"
+                                                ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tooltip.CleanDatabase]}" />
+                                            <MenuItem
+                                                Command="{Binding PruneGhostEntriesCommand}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.PruneGhostEntries]}"
+                                                ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tooltip.PruneGhostEntries]}" />
+                                            <MenuItem
+                                                Command="{Binding EditDataBaseCommand}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[Dialog.EditEllipsis]}" />
+                                            <MenuItem
+                                                Command="{Binding RelocateDatabaseFilesCommand}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.RelocateFiles]}" />
+                                            <Separator />
+                                            <MenuItem
+                                                Command="{Binding ExportDataBaseToJsonCommand}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.ExportJson]}" />
+                                            <MenuItem
+                                                Command="{Binding ExportDataBaseToJsonPrettyCommand}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.ExportJsonPretty]}" />
+                                            <MenuItem
+                                                Command="{Binding ImportDataBaseFromJsonCommand}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.ImportJson]}" />
+                                            <Separator />
+                                            <MenuItem
+                                                Command="{Binding ClearDatabaseCommand}"
+                                                Foreground="{DynamicResource VdfDangerBrush}"
+                                                Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.Clear]}" />
+                                        </MenuItem>
                                         <MenuItem
-                                            Command="{Binding ExportDataBaseToJsonPrettyCommand}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.ExportJsonPretty]}" />
-                                        <MenuItem
-                                            Command="{Binding ImportDataBaseFromJsonCommand}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.ImportJson]}" />
+                                            Command="{Binding OpenBlacklistManagerCommand}"
+                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ManageBlacklist]}" />
                                         <Separator />
                                         <MenuItem
-                                            Command="{Binding ClearDatabaseCommand}"
-                                            Foreground="{DynamicResource VdfDangerBrush}"
-                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Database.Clear]}" />
-                                    </MenuItem>
-                                    <MenuItem
-                                        Command="{Binding OpenBlacklistManagerCommand}"
-                                        Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.ManageBlacklist]}" />
-                                    <Separator />
-                                    <MenuItem
-                                        Command="{Binding AboutCommand}"
-                                        Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.About]}" />
-                                    <MenuItem
-                                        Command="{Binding OpenOwnFolderCommand}"
-                                        Header="{Binding Source={x:Static local:App.Lang}, Path=[Dialog.OpenFolder]}"
-                                        IsVisible="{Binding IsDebug}" />
-                                </MenuFlyout>
-                            </Button.Flyout>
-                        </Button>
+                                            Command="{Binding AboutCommand}"
+                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Menu.About]}" />
+                                        <MenuItem
+                                            Command="{Binding OpenOwnFolderCommand}"
+                                            Header="{Binding Source={x:Static local:App.Lang}, Path=[Dialog.OpenFolder]}"
+                                            IsVisible="{Binding IsDebug}" />
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                        </StackPanel>
                     </StackPanel>
                 </DockPanel>
             </Border>
 
-            <!-- Rounded Main Workspace Pane -->
-            <Border Grid.Column="1" Classes="shell-content" ClipToBounds="True">
-                <Grid x:Name="MainContentGrid">
-                    <Grid IsVisible="{Binding IsShellMainVisible}">
-                        <Grid>
-                            <Grid x:Name="BusyCoveredViews">
-                                <Grid.IsEnabled>
-                                    <MultiBinding Converter="{x:Static BoolConverters.Or}">
-                                        <Binding Path="!IsBusy" />
-                                        <Binding Path="IsScanning" />
-                                    </MultiBinding>
-                                </Grid.IsEnabled>
-                                <views:SetupView IsVisible="{Binding IsSetupState}" />
-                                <views:ScanningView IsVisible="{Binding IsScanningState}" />
-                                <views:DuplicateResultsView
-                                    x:Name="NewResultsView"
-                                    IsVisible="{Binding IsReviewState}" />
-                            </Grid>
-                            <Grid x:Name="BusyIndicator">
-                                <Grid.IsVisible>
-                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                        <Binding Path="IsBusy" />
-                                        <Binding Path="!IsScanning" />
-                                    </MultiBinding>
-                                </Grid.IsVisible>
-                                <Border Background="{actipro:ThemeResource Container1BackgroundBrush}" Opacity="{DynamicResource VdfTextDim85Opacity}" />
-                                <Border Classes="fluent-card" Padding="28,22" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                        <ProgressBar
-                                            Height="10"
-                                            Width="220"
-                                            CornerRadius="5"
-                                            AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Busy.PleaseWait]}"
-                                            Minimum="0"
-                                            Maximum="100"
-                                            Value="{Binding BusyProgressPercent}">
-                                            <ProgressBar.IsIndeterminate>
-                                                <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                                    <Binding Path="IsBusy" />
-                                                    <Binding Path="BusyProgressIsIndeterminate" />
-                                                </MultiBinding>
-                                            </ProgressBar.IsIndeterminate>
-                                        </ProgressBar>
-                                        <TextBlock
-                                            Margin="0,12,0,0"
-                                            HorizontalAlignment="Center"
-                                            FontSize="14"
-                                            FontWeight="SemiBold"
-                                            Text="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Busy.PleaseWait]}" />
-                                        <TextBlock
-                                            Name="LblBusyIndicator"
-                                            Margin="0,6,0,0"
-                                            HorizontalAlignment="Center"
-                                            FontSize="13"
-                                            Opacity="{DynamicResource VdfTextSecondaryOpacity}"
-                                            Text="{Binding IsBusyOverlayText}" />
-                                        <Button
-                                            x:Name="BusyCancelButton"
-                                            Margin="0,14,0,0"
-                                            HorizontalAlignment="Center"
-                                            Command="{Binding CancelBusyCommand}"
-                                            Content="{Binding Source={x:Static local:App.Lang}, Path=[Dialog.Cancel]}"
-                                            IsVisible="{Binding IsBusyCancelable}" />
-                                    </StackPanel>
-                                </Border>
+            <!-- ======== Right Content Column: Drag Header + Rounded Studio Workspace ======== -->
+            <Grid Grid.Column="1" RowDefinitions="Auto,*">
+                <Grid Grid.Row="0" Height="38">
+                    <TextBlock
+                        x:Name="TextBlockWindowTitle"
+                        Margin="18,0,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        FontSize="12.5"
+                        FontWeight="SemiBold"
+                        Opacity="{DynamicResource VdfTextDim80Opacity}"
+                        IsHitTestVisible="False"
+                        Text="{Binding ActiveShellTitle}" />
+                    <StackPanel
+                        x:Name="TitlebarNav"
+                        Height="30"
+                        Margin="0,0,190,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        IsHitTestVisible="False" />
+                </Grid>
+
+                <Border Grid.Row="1" Classes="shell-content" ClipToBounds="True">
+                    <Grid x:Name="MainContentGrid">
+                        <Grid IsVisible="{Binding IsShellMainVisible}">
+                            <Grid>
+                                <Grid x:Name="BusyCoveredViews">
+                                    <Grid.IsEnabled>
+                                        <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                                            <Binding Path="!IsBusy" />
+                                            <Binding Path="IsScanning" />
+                                        </MultiBinding>
+                                    </Grid.IsEnabled>
+                                    <views:SetupView IsVisible="{Binding IsSetupState}" />
+                                    <views:ScanningView IsVisible="{Binding IsScanningState}" />
+                                    <views:DuplicateResultsView
+                                        x:Name="NewResultsView"
+                                        IsVisible="{Binding IsReviewState}" />
+                                </Grid>
+                                <Grid x:Name="BusyIndicator">
+                                    <Grid.IsVisible>
+                                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                            <Binding Path="IsBusy" />
+                                            <Binding Path="!IsScanning" />
+                                        </MultiBinding>
+                                    </Grid.IsVisible>
+                                    <Border Background="{actipro:ThemeResource Container1BackgroundBrush}" Opacity="{DynamicResource VdfTextDim85Opacity}" />
+                                    <Border Classes="studio-card" Padding="32,24" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="320">
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+                                            <ProgressBar
+                                                Height="8"
+                                                Width="240"
+                                                AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Busy.PleaseWait]}"
+                                                Minimum="0"
+                                                Maximum="100"
+                                                Value="{Binding BusyProgressPercent}">
+                                                <ProgressBar.IsIndeterminate>
+                                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                                        <Binding Path="IsBusy" />
+                                                        <Binding Path="BusyProgressIsIndeterminate" />
+                                                    </MultiBinding>
+                                                </ProgressBar.IsIndeterminate>
+                                            </ProgressBar>
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                FontSize="15"
+                                                FontWeight="SemiBold"
+                                                Text="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Busy.PleaseWait]}" />
+                                            <TextBlock
+                                                Name="LblBusyIndicator"
+                                                HorizontalAlignment="Center"
+                                                FontSize="13"
+                                                Opacity="{DynamicResource VdfTextSecondaryOpacity}"
+                                                Text="{Binding IsBusyOverlayText}" />
+                                            <Button
+                                                x:Name="BusyCancelButton"
+                                                Classes="pill"
+                                                Margin="0,6,0,0"
+                                                HorizontalAlignment="Center"
+                                                Command="{Binding CancelBusyCommand}"
+                                                Content="{Binding Source={x:Static local:App.Lang}, Path=[Dialog.Cancel]}"
+                                                IsVisible="{Binding IsBusyCancelable}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
                             </Grid>
                         </Grid>
+                        <views:SettingsView IsVisible="{Binding IsShellSettingsVisible}" />
+                        <views:LogView IsVisible="{Binding IsShellLogVisible}" />
                     </Grid>
-                    <views:SettingsView IsVisible="{Binding IsShellSettingsVisible}" />
-                    <views:LogView IsVisible="{Binding IsShellLogVisible}" />
-                </Grid>
-            </Border>
+                </Border>
+            </Grid>
         </Grid>
-    </Grid>
     </ctl:AnnouncerHost>
-
 </Window>

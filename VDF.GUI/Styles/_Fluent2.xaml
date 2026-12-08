@@ -2,8 +2,32 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:actipro="http://schemas.actiprosoftware.com/avaloniaui">
 
-    <!-- Windows 11 Fluent 2 NavigationView shell, cards, and Side-by-Side review surfaces -->
+    <!-- BearVDF Studio: Windows 11 Fluent 2 + Live Mica Design Language -->
 
+    <!-- Base Window & Global Controls -->
+    <Style Selector="Window:not(.mica-active)">
+        <Setter Property="Background" Value="{DynamicResource VdfShellContentBrush}" />
+    </Style>
+    <Style Selector="Button">
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="TextBox">
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="ComboBox">
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="NumericUpDown">
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="AutoCompleteBox">
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="ProgressBar">
+        <Setter Property="CornerRadius" Value="999" />
+    </Style>
+
+    <!-- Studio Shell Surfaces -->
     <Style Selector="Border.shell-sidebar">
         <Setter Property="Background" Value="{DynamicResource VdfShellSidebarBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
@@ -14,7 +38,7 @@
         <Setter Property="Background" Value="{DynamicResource VdfShellContentBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1,1,0,0" />
-        <Setter Property="CornerRadius" Value="10,0,0,0" />
+        <Setter Property="CornerRadius" Value="14,0,0,0" />
     </Style>
 
     <!-- Live Windows 11 Mica translucency (only enabled at runtime when mica-active is set) -->
@@ -25,21 +49,71 @@
         <Setter Property="Background" Value="{DynamicResource VdfShellContentMicaBrush}" />
     </Style>
 
+    <!-- Studio Surface Containers -->
     <Style Selector="Border.fluent-card">
         <Setter Property="Background" Value="{DynamicResource VdfCardBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+    </Style>
+    <Style Selector="Border.studio-card">
+        <Setter Property="Background" Value="{DynamicResource VdfCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+    </Style>
+    <Style Selector="Border.studio-inset">
+        <Setter Property="Background" Value="{DynamicResource VdfCardSubtleBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="10" />
     </Style>
+    <Style Selector="Border.studio-badge">
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="Padding" Value="9,2" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
 
-    <!-- NavigationView sidebar items -->
-    <Style Selector="Button.fluent-nav">
+    <!-- Primary & Utility Buttons -->
+    <Style Selector="Button.primary">
+        <Setter Property="Background" Value="{DynamicResource VdfPrimaryButtonBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource VdfPrimaryButtonForeground}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="18,9" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource VdfPrimaryButtonForeground}" />
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource VdfPrimaryButtonForeground}" />
+    </Style>
+    <Style Selector="Button.subtle">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="7" />
-        <Setter Property="Padding" Value="12,9" />
+    </Style>
+    <Style Selector="Button.pill">
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="Padding" Value="12,5" />
+    </Style>
+
+    <!-- NavigationView Sidebar Items with 3px Active Indicator -->
+    <Style Selector="Border.nav-pill">
+        <Setter Property="Width" Value="3" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="CornerRadius" Value="2" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.fluent-nav">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="8,9,12,9" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
-        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="FontSize" Value="13.5" />
     </Style>
     <Style Selector="Button.fluent-nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
@@ -50,22 +124,28 @@
         <Setter Property="Foreground" Value="{DynamicResource VdfAccentTextBrush}" />
         <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
+    <Style Selector="Button.fluent-nav.active Border.nav-pill">
+        <Setter Property="Background" Value="{DynamicResource VdfAccentTextBrush}" />
+    </Style>
     <Style Selector="Button.fluent-nav.active /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}" />
+        <Setter Property="Foreground" Value="{DynamicResource VdfAccentTextBrush}" />
     </Style>
     <Style Selector="Button.fluent-nav.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}" />
+        <Setter Property="Foreground" Value="{DynamicResource VdfAccentTextBrush}" />
     </Style>
     <Style Selector="Button.fluent-nav.active:pressed /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}" />
+        <Setter Property="Foreground" Value="{DynamicResource VdfAccentTextBrush}" />
     </Style>
 
     <!-- Segmented View Switcher in DuplicateResultsView -->
     <Style Selector="Border.segmented-host">
-        <Setter Property="Background" Value="{actipro:ThemeResource Container1BackgroundBrush}" />
+        <Setter Property="Background" Value="{DynamicResource VdfCardSubtleBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="CornerRadius" Value="9" />
         <Setter Property="Padding" Value="3" />
     </Style>
     <Style Selector="Button.segmented">
@@ -101,7 +181,7 @@
         <Setter Property="Background" Value="{DynamicResource VdfCardBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1.5" />
-        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="CornerRadius" Value="14" />
     </Style>
     <Style Selector="Border.compare-card.best">
         <Setter Property="BorderBrush" Value="{DynamicResource VdfGoodBorderBrush}" />
@@ -115,7 +195,7 @@
     <Style Selector="Border.sbs-chip">
         <Setter Property="BorderBrush" Value="{actipro:ThemeResource Container4BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="CornerRadius" Value="7" />
         <Setter Property="Padding" Value="8,3" />
         <Setter Property="Margin" Value="0,0,6,6" />
     </Style>
@@ -141,12 +221,12 @@
         <Setter Property="Opacity" Value="1" />
     </Style>
 
-    <!-- Keycap shortcut hints -->
+    <!-- Keycap Shortcut Hints -->
     <Style Selector="Border.sbs-kbd">
         <Setter Property="BorderBrush" Value="{actipro:ThemeResource Container4BorderBrush}" />
         <Setter Property="BorderThickness" Value="1,1,1,2" />
-        <Setter Property="CornerRadius" Value="4" />
-        <Setter Property="Padding" Value="5,1" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="Padding" Value="6,1" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="Border.sbs-kbd TextBlock">
@@ -162,13 +242,13 @@
         <Setter Property="Opacity" Value="1" />
     </Style>
 
-    <!-- Decision action buttons inside Side-by-Side cards (combined with Classes="solid") -->
+    <!-- Decision Action Buttons inside Side-by-Side Cards (combine with Classes="solid") -->
     <Style Selector="Button.keep-btn">
         <Setter Property="Background" Value="{DynamicResource VdfGoodSoftBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource VdfGoodBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="{DynamicResource VdfGoodBrush}" />
-        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="CornerRadius" Value="9" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Padding" Value="14,9" />
     </Style>
@@ -177,7 +257,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource VdfDangerBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="{DynamicResource VdfDangerBrush}" />
-        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="CornerRadius" Value="9" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Padding" Value="12,9" />
     </Style>

@@ -906,5 +906,14 @@
 	"Results.SideBySide.FeedbackMarkedLeft": "已标记左侧文件为删除",
 	"Results.SideBySide.FeedbackMarkedRight": "已标记右侧文件为删除",
 	"Settings.Row.SideBySideDefault.Title": "并排对比审查模式",
-	"Settings.Row.SideBySideDefault.Desc": "以大图并排方式查看重复项，支持一键保留/删除和自动跳转下一组。"
+	"Settings.Row.SideBySideDefault.Desc": "以大图并排方式查看重复项，支持一键保留/删除和自动跳转下一组。",
+	"Setup.HeroSubtitle": "选择媒体文件夹和检测配置文件，然后开始扫描。",
+	"Shell.QuickTheme": "切换浅色或深色主题",
+	"Results.Header.Title": "重复项结果",
+	"Results.Header.Summary": "{0} 组 · {1} 个文件",
+	"Scan.Card.Elapsed": "已用时间",
+	"Scan.Card.Remaining": "预计剩余",
+	"Scan.Card.CurrentFile": "当前文件",
+	"Scan.Card.Drives": "驱动器活动",
+	"Scan.Card.Activity": "实时日志"
 }

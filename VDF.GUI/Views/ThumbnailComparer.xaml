@@ -151,7 +151,7 @@
     </Window.Styles>
     <!-- Speaks the transient messages to a screen reader (see AnnouncerHost). -->
     <ctl:AnnouncerHost x:Name="Announcer">
-    <Border BorderBrush="{DynamicResource SystemControlBackgroundChromeMediumBrush}" BorderThickness="2">
+    <Border BorderBrush="{DynamicResource VdfCardBorderBrush}" BorderThickness="1">
         <Grid RowDefinitions="Auto,Auto,*,Auto">
             <controls:ExperimentalAcrylicBorder
                 x:Name="ExperimentalAcrylicBorderBackgroundWhite"
@@ -174,21 +174,23 @@
             <TextBlock
                 x:Name="TextBlockWindowTitle"
                 Grid.Row="0"
-                Margin="0,4,0,6"
+                Margin="0,6,0,6"
                 HorizontalAlignment="Center"
+                FontSize="13"
+                FontWeight="SemiBold"
                 IsHitTestVisible="false"
                 Text="{Binding #ThumbnailComparerWindow.Title}" />
-            <!-- mockup: in-titlebar "✕ Close comparer", right-aligned before the caption buttons -->
+            <!-- in-titlebar "✕ Close comparer", right-aligned before the caption buttons -->
             <Button
                 AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[Shell.CloseComparer]}"
                 Grid.Row="0"
-                Margin="0,0,190,0"
+                Margin="0,2,190,0"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top"
                 Height="28"
                 Background="Transparent"
                 BorderThickness="0"
-                CornerRadius="6"
+                CornerRadius="7"
                 Padding="10,3"
                 FontSize="13"
                 Click="OnCloseComparerClick">
@@ -199,25 +201,31 @@
                 </StackPanel>
             </Button>
 
-            <!-- ===== header (mockup .cmp-head) ===== -->
+            <!-- ===== header ===== -->
             <Border
                 Grid.Row="1"
-                Padding="20,10"
-                Background="{actipro:ThemeResource Container2BackgroundBrush}"
-                BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
-                BorderThickness="0,0,0,1">
+                Margin="14,4,14,0"
+                Padding="16,10"
+                Background="{DynamicResource VdfCardBrush}"
+                BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="12">
                 <DockPanel LastChildFill="False">
                     <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
-                        <TextBlock FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"
+                        <TextBlock FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center"
                                    IsVisible="{Binding GroupInfoText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                    Text="{Binding GroupInfoText}" />
-                        <TextBlock FontSize="13.5" Opacity="{DynamicResource VdfTextDim70Opacity}" VerticalAlignment="Center"
+                        <TextBlock FontSize="13.5" Opacity="{DynamicResource VdfTextDim75Opacity}" VerticalAlignment="Center"
                                    IsVisible="{Binding PairInfoText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                    Text="{Binding PairInfoText}" />
-                        <Border CornerRadius="6" Padding="9,2" VerticalAlignment="Center"
+                        <Border CornerRadius="999" Padding="10,3" VerticalAlignment="Center"
                                 Background="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}"
+                                BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                                BorderThickness="1"
                                 IsVisible="{Binding HasSimilarity}">
-                            <TextBlock FontSize="12.5" FontWeight="SemiBold" Text="{Binding SimilarityText}" />
+                            <TextBlock FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource VdfAccentTextBrush}"
+                                       Text="{Binding SimilarityText}" />
                         </Border>
                     </StackPanel>
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
@@ -225,20 +233,20 @@
                                       IsChecked="{Binding HighlightDifferences}"
                                       Content="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.HighlightDifferences]}"
                                       ToolTip.Tip="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.DiffHint]}" />
-                        <TextBlock VerticalAlignment="Center" FontSize="12.5" Opacity="{DynamicResource VdfTextDim70Opacity}"
+                        <TextBlock VerticalAlignment="Center" FontSize="12.5" Opacity="{DynamicResource VdfTextDim75Opacity}"
                                    IsVisible="{Binding HighlightDifferences}"
                                    Text="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.DiffSensitivity]}" />
                         <Slider AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.DiffSensitivity]}" Width="110" VerticalAlignment="Center" Minimum="0" Maximum="1"
                                 SmallChange="0.05" LargeChange="0.2"
                                 IsVisible="{Binding HighlightDifferences}"
                                 Value="{Binding DiffSensitivity}" />
-                        <Border Width="1" Height="22" Margin="4,0" Background="{DynamicResource SystemControlHighlightBaseLowBrush}" />
-                        <TextBlock VerticalAlignment="Center" FontSize="12.5" Opacity="{DynamicResource VdfTextDim70Opacity}"
+                        <Border Width="1" Height="22" Margin="4,0" Background="{DynamicResource VdfCardBorderBrush}" />
+                        <TextBlock VerticalAlignment="Center" FontSize="12.5" Opacity="{DynamicResource VdfTextDim75Opacity}"
                                    Text="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.Mode]}" />
                         <ComboBox AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.Mode]}" MinWidth="120" FontSize="12.5"
                                   ItemsSource="{Binding CompareModes}"
                                   SelectedItem="{Binding SelectedCompareMode}" />
-                        <Border Width="1" Height="22" Margin="4,0" Background="{DynamicResource SystemControlHighlightBaseLowBrush}" />
+                        <Border Width="1" Height="22" Margin="4,0" Background="{DynamicResource VdfCardBorderBrush}" />
                         <Button Classes="tool-btn" Command="{Binding FitToViewCommand}" Content="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.Fit]}" ToolTip.Tip="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.FitTooltip]}" />
                         <Button AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[A11y.Comparer.ZoomOut]}" Classes="tool-btn" Command="{Binding ZoomOutCommand}" Content="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.ZoomOut]}" />
                         <Button AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[A11y.Comparer.ZoomIn]}" Classes="tool-btn" Command="{Binding ZoomInCommand}" Content="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.ZoomIn]}" />
@@ -249,15 +257,15 @@
             <!-- ===== content ===== -->
             <Grid Grid.Row="2">
 
-                <!-- side-by-side culling panes (mockup .cmp-grid) -->
+                <!-- side-by-side culling panes -->
                 <Grid ColumnDefinitions="*,1,*" IsVisible="{Binding IsSideBySide}">
                     <!-- left pane: current keeper -->
-                    <Border Grid.Column="0" Padding="20,14"
+                    <Border Grid.Column="0" Padding="18,14"
                             Background="{Binding IsLeftBest, Converter={StaticResource WinnerPaneBackgroundConverter}}">
                         <Grid RowDefinitions="*,Auto,Auto,Auto,Auto">
-                            <Border Grid.Row="0" CornerRadius="8" ClipToBounds="True"
-                                    Background="{actipro:ThemeResource Container1BackgroundBrush}"
-                                    BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
+                            <Border Grid.Row="0" CornerRadius="10" ClipToBounds="True"
+                                    Background="{DynamicResource VdfPreviewCanvasBrush}"
+                                    BorderBrush="{DynamicResource VdfCardBorderBrush}"
                                     BorderThickness="1">
                                 <Grid>
                                     <data:ZoomPanPresenter
@@ -367,15 +375,15 @@
                         </Grid>
                     </Border>
 
-                    <Border Grid.Column="1" Background="{actipro:ThemeResource Container3BorderBrush}" />
+                    <Border Grid.Column="1" Background="{DynamicResource VdfCardBorderBrush}" />
 
                     <!-- right pane: challenger -->
-                    <Border Grid.Column="2" Padding="20,14"
+                    <Border Grid.Column="2" Padding="18,14"
                             Background="{Binding IsRightBest, Converter={StaticResource WinnerPaneBackgroundConverter}}">
                         <Grid RowDefinitions="*,Auto,Auto,Auto,Auto">
-                            <Border Grid.Row="0" CornerRadius="8" ClipToBounds="True"
-                                    Background="{actipro:ThemeResource Container1BackgroundBrush}"
-                                    BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
+                            <Border Grid.Row="0" CornerRadius="10" ClipToBounds="True"
+                                    Background="{DynamicResource VdfPreviewCanvasBrush}"
+                                    BorderBrush="{DynamicResource VdfCardBorderBrush}"
                                     BorderThickness="1">
                                 <Grid>
                                     <data:ZoomPanPresenter
@@ -483,16 +491,16 @@
                 </Grid>
 
                 <!-- legacy single/swipe/stacked viewer -->
-                <Grid RowDefinitions="Auto,*" Margin="12,8" IsVisible="{Binding !IsSideBySide}">
+                <Grid RowDefinitions="Auto,*" Margin="14,10" IsVisible="{Binding !IsSideBySide}">
                     <!-- frame controls for the overlay modes -->
                     <Border
                         Grid.Row="0"
-                        Margin="0,0,0,6"
-                        Padding="10,6"
-                        Background="{actipro:ThemeResource Container2BackgroundBrush}"
-                        BorderBrush="{actipro:ThemeResource Container2BorderBrush}"
+                        Margin="0,0,0,8"
+                        Padding="12,8"
+                        Background="{DynamicResource VdfCardBrush}"
+                        BorderBrush="{DynamicResource VdfCardBorderBrush}"
                         BorderThickness="1"
-                        CornerRadius="6"
+                        CornerRadius="10"
                         IsVisible="{Binding ShowFrameControls}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding ShowPositionControls}">
@@ -512,7 +520,7 @@
                                 <Button AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[A11y.Comparer.NextPosition]}" Classes="offset-btn" Command="{Binding NextBaseCommand}">
                                     <TextBlock FontSize="10" Text="&#9654;" />
                                 </Button>
-                                <Border Width="1" Height="22" Background="{DynamicResource SystemControlHighlightBaseLowBrush}" />
+                                <Border Width="1" Height="22" Background="{DynamicResource VdfCardBorderBrush}" />
                             </StackPanel>
                             <TextBlock VerticalAlignment="Center" FontSize="12" Text="A" FontWeight="Bold" />
                             <Button AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[A11y.Comparer.PrevFrameLeft]}" Classes="offset-btn" Command="{Binding StepAMinusCommand}">
@@ -524,7 +532,7 @@
                             <Button AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[A11y.Comparer.NextFrameLeft]}" Classes="offset-btn" Command="{Binding StepAPlusCommand}">
                                 <TextBlock FontSize="10" Text="&#9654;" />
                             </Button>
-                            <Border Width="1" Height="22" Background="{DynamicResource SystemControlHighlightBaseLowBrush}" />
+                            <Border Width="1" Height="22" Background="{DynamicResource VdfCardBorderBrush}" />
                             <TextBlock VerticalAlignment="Center" FontSize="12" Text="B" FontWeight="Bold" />
                             <Button AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[A11y.Comparer.PrevFrameRight]}" Classes="offset-btn" Command="{Binding StepBMinusCommand}">
                                 <TextBlock FontSize="10" Text="&#9664;" />
@@ -535,17 +543,17 @@
                             <Button AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[A11y.Comparer.NextFrameRight]}" Classes="offset-btn" Command="{Binding StepBPlusCommand}">
                                 <TextBlock FontSize="10" Text="&#9654;" />
                             </Button>
-                            <Border Width="1" Height="22" Background="{DynamicResource SystemControlHighlightBaseLowBrush}" />
+                            <Border Width="1" Height="22" Background="{DynamicResource VdfCardBorderBrush}" />
                             <Button Classes="offset-btn" Command="{Binding ResetStepsCommand}" Content="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.ResetOffsets]}" FontSize="11" />
                         </StackPanel>
                     </Border>
 
                     <Border
                         Grid.Row="1"
-                        Background="{actipro:ThemeResource Container1BackgroundBrush}"
-                        BorderBrush="{actipro:ThemeResource Container1BorderBrush}"
+                        Background="{DynamicResource VdfPreviewCanvasBrush}"
+                        BorderBrush="{DynamicResource VdfCardBorderBrush}"
                         BorderThickness="1"
-                        CornerRadius="6"
+                        CornerRadius="12"
                         ClipToBounds="True">
                         <Grid>
                             <data:ZoomPanPresenter
@@ -687,13 +695,15 @@
                 </Border>
             </Grid>
 
-            <!-- ===== actions bar (mockup .cmp-actions) ===== -->
+            <!-- ===== actions bar ===== -->
             <Border
                 Grid.Row="3"
-                Padding="20,10"
-                Background="{actipro:ThemeResource Container2BackgroundBrush}"
-                BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
-                BorderThickness="0,1,0,0">
+                Margin="14,0,14,14"
+                Padding="16,10"
+                Background="{DynamicResource VdfCardBrush}"
+                BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="12">
                 <DockPanel LastChildFill="False">
                     <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="10">
                         <Button AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[Comparer.KeepLeft]}" Command="{Binding KeepLeftCommand}">
@@ -733,10 +743,8 @@
                                        Text="{Binding Source={x:Static app:App.Lang}, Path=[Comparer.HintNextPair]}" />
                             <Border Classes="kbd"><TextBlock Text="Space" /></Border>
                         </StackPanel>
-                        <Button AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.NextGroup]}" Padding="18,8" FontSize="13.5" FontWeight="SemiBold"
-                                Classes="solid"
-                                Background="{actipro:ThemeResource ControlBackgroundBrushSolidAccent}"
-                                Foreground="{DynamicResource VdfOnAccentBrush}"
+                        <Button AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.NextGroup]}" Padding="18,8" FontSize="13.5"
+                                Classes="solid primary"
                                 Command="{Binding NextGroupCommand}"
                                 IsVisible="{Binding CanNavigateGroups}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
@@ -748,9 +756,7 @@
                 </DockPanel>
             </Border>
 
-            <!-- loading overlay. Starts BELOW the titlebar row: covering it made the
-                 window uncloseable while a slow load ran (the "✕ Close comparer"
-                 button and caption area sat under the hit-testable dim layer). -->
+            <!-- loading overlay -->
             <Border
                 Grid.Row="1"
                 Grid.RowSpan="3"
@@ -758,23 +764,20 @@
                 VerticalAlignment="Stretch"
                 Background="#80000000"
                 IsVisible="{Binding IsLoadingThumbnails}">
-                <!-- On a surface of its own: written straight onto the dim layer, the light
-                     theme's dark text stood on mid grey at 3.3:1, and white would not have
-                     reached 4.5:1 there either. -->
                 <Border
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Padding="28,20"
-                    Background="{actipro:ThemeResource Container1BackgroundBrush}"
-                    BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
+                    Padding="28,22"
+                    Background="{DynamicResource VdfCardBrush}"
+                    BorderBrush="{DynamicResource VdfCardBorderBrush}"
                     BorderThickness="1"
-                    CornerRadius="10">
+                    CornerRadius="12">
                 <StackPanel Spacing="8">
-                    <TextBlock HorizontalAlignment="Center" Text="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.LoadingThumbnails]}" />
+                    <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Text="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.LoadingThumbnails]}" />
                     <ProgressBar
                         AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[ThumbnailComparerDialog.LoadingThumbnails]}"
                         Width="300"
-                        Height="12"
+                        Height="10"
                         Maximum="1"
                         Minimum="0"
                         Value="{Binding LoadProgress}" />
@@ -782,7 +785,7 @@
                     <Button
                         Margin="0,8,0,0"
                         HorizontalAlignment="Center"
-                        Padding="18,5"
+                        Padding="18,6"
                         Command="{Binding CancelThumbnailLoadingCommand}"
                         Content="{Binding Source={x:Static app:App.Lang}, Path=[Dialog.Cancel]}" />
                 </StackPanel>

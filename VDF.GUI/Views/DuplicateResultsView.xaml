@@ -198,22 +198,22 @@
     </Style>
   </UserControl.Styles>
 
-  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto">
 
-    <!-- ======== First-results hint (one-shot, dismissible): thumbnails are small by
-         default — point at the Preview drag handle and the thumbnail-width setting ======== -->
+    <!-- ======== First-results hint (one-shot, dismissible) ======== -->
     <Border
         Grid.Row="0"
-        Padding="10,6"
-        Background="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}"
-        BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
-        BorderThickness="0,0,0,1"
+        Margin="14,10,14,0"
+        CornerRadius="10"
+        Padding="14,9"
+        Background="{DynamicResource VdfCardSubtleBrush}"
+        BorderBrush="{DynamicResource VdfCardBorderBrush}"
+        BorderThickness="1"
         IsVisible="{Binding Source={x:Static Settings:SettingsFile.Instance}, Path=!ResultsHintDismissed}">
       <DockPanel LastChildFill="True">
         <Button DockPanel.Dock="Right" Classes="group-action" FontSize="12"
                 AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Welcome.Dismiss]}"
                 Command="{Binding DismissResultsHintCommand}">
-          <!-- The glyph is decoration and stays out of the translated text. -->
           <StackPanel Orientation="Horizontal" Spacing="4">
             <TextBlock Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Welcome.Dismiss]}" />
             <TextBlock Text="✕" />
@@ -223,23 +223,26 @@
                 Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.Hint.OpenSettings]}"
                 Command="{Binding ShowShellViewCommand}"
                 CommandParameter="Settings" />
-        <TextBlock VerticalAlignment="Center" FontSize="12.5" TextWrapping="Wrap"
-                   Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.Hint.PreviewSize]}" />
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <Border Width="3" Height="16" CornerRadius="2" Background="{DynamicResource VdfAccentTextBrush}" />
+          <TextBlock VerticalAlignment="Center" FontSize="12.5" TextWrapping="Wrap"
+                     Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.Hint.PreviewSize]}" />
+        </StackPanel>
       </DockPanel>
     </Border>
 
-    <!-- ======== Toolbar: sort + filter chips + View Switcher ======== -->
+    <!-- ======== Row 1: Studio Results Hero Header + Prominent View Switcher ======== -->
     <Border
         Grid.Row="1"
-        Margin="12,8,12,0"
-        Padding="10,7"
+        Margin="14,10,14,0"
+        Padding="16,11"
         Background="{DynamicResource VdfCardBrush}"
         BorderBrush="{DynamicResource VdfCardBorderBrush}"
         BorderThickness="1"
-        CornerRadius="10">
+        CornerRadius="12">
       <DockPanel LastChildFill="True">
-        <Border DockPanel.Dock="Right" Classes="segmented-host" Margin="10,0,0,0" VerticalAlignment="Center">
-          <StackPanel Orientation="Horizontal" Spacing="2">
+        <Border DockPanel.Dock="Right" Classes="segmented-host" Margin="12,0,0,0" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="3">
             <Button x:Name="ListModeButton"
                     Classes="segmented"
                     Classes.active="{Binding IsListViewMode}"
@@ -264,6 +267,31 @@
             </Button>
           </StackPanel>
         </Border>
+        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <TextBlock FontSize="18" FontWeight="Bold" VerticalAlignment="Center"
+                     Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.Header.Title]}" />
+          <Border Classes="studio-badge"
+                  Background="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}"
+                  BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                  BorderThickness="1"
+                  IsVisible="{Binding HasResultsGroups}">
+            <TextBlock FontSize="12" FontWeight="SemiBold"
+                       Foreground="{DynamicResource VdfAccentTextBrush}"
+                       Text="{Binding ResultsSummaryText}" />
+          </Border>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- ======== Row 2: Inset Filter & Sort Toolbar ======== -->
+    <Border
+        Grid.Row="2"
+        Margin="14,8,14,0"
+        Padding="10,7"
+        Background="{DynamicResource VdfCardSubtleBrush}"
+        BorderBrush="{DynamicResource VdfCardBorderBrush}"
+        BorderThickness="1"
+        CornerRadius="10">
       <WrapPanel VerticalAlignment="Center">
         <TextBlock x:Name="SortLabel" Margin="0,0,4,0" VerticalAlignment="Center" FontSize="12"
                    Text="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Filter.Sort]}" />
@@ -293,7 +321,7 @@
             IsChecked="{Binding ResultsBestFirst}"
             Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.Toolbar.BestFirst]}"
             ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[Results.Toolbar.BestFirstTip]}" />
-        <Border Width="1" Height="20" Margin="10,0" Background="{actipro:ThemeResource Container3BorderBrush}" />
+        <Border Width="1" Height="20" Margin="10,0" Background="{DynamicResource VdfCardBorderBrush}" />
         <TextBlock x:Name="TypeLabel" Margin="0,0,4,0" VerticalAlignment="Center" FontSize="12"
                    Text="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Filter.Type]}" />
         <ComboBox
@@ -342,9 +370,7 @@
             IsChecked="{Binding FilterOnlyGroupsWithAiMatches}"
             ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Filter.OnlyGroupsWithAiMatchesTooltip]}"
             Content="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Filter.OnlyGroupsWithAiMatches]}" />
-        <Border Width="1" Height="20" Margin="10,0" Background="{actipro:ThemeResource Container3BorderBrush}" />
-        <!-- Auto-select ▾ (stage 7): home of the old Selection menu — grouped by what
-             the action ranges over (per group vs. across all results) -->
+        <Border Width="1" Height="20" Margin="10,0" Background="{DynamicResource VdfCardBorderBrush}" />
         <Button x:Name="AutoSelectButton" FontSize="12" Padding="10,3" CornerRadius="12"
                 AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.Toolbar.AutoSelect]}">
           <Button.Content>
@@ -381,8 +407,6 @@
               <MenuItem
                   Command="{Binding CheckCustomCommand}"
                   Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Selection.ExpressionBuilder]}" />
-              <!-- Saved Expression Builder presets, applied without the dialog (#850).
-                   Populated in code-behind on flyout opening; hidden when none exist. -->
               <MenuItem x:Name="SavedExpressionsMenu" IsVisible="False"
                   Header="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Selection.SavedExpressions]}" />
               <MenuItem
@@ -401,7 +425,7 @@
             </MenuFlyout>
           </Button.Flyout>
         </Button>
-        <Border Width="1" Height="20" Margin="10,0" Background="{actipro:ThemeResource Container3BorderBrush}" />
+        <Border Width="1" Height="20" Margin="10,0" Background="{DynamicResource VdfCardBorderBrush}" />
         <TextBox
             MinWidth="170" FontSize="12"
             Text="{Binding FilterByPath}"
@@ -414,21 +438,18 @@
             IsChecked="{Binding Source={x:Static Settings:SettingsFile.Instance}, Path=ResultsCompactRows}"
             Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.Toolbar.CompactRows]}" />
       </WrapPanel>
-      </DockPanel>
     </Border>
 
-    <!-- ======== Column header strip (right-click: column menu) ========
-         Horizontal padding matches the row padding (6), and HeaderColumns gets a
-         right inset synced to the list's viewport in code-behind — otherwise the
-         vertical scrollbar shifts every row cell left of its header (#837). -->
+    <!-- ======== Row 3: Column header strip ======== -->
     <Border
         x:Name="ColumnHeaderStrip"
-        Grid.Row="2"
-        Margin="0,8,0,0"
-        Padding="6,4"
-        Background="{actipro:ThemeResource Container2BackgroundBrush}"
-        BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
-        BorderThickness="0,1,0,1"
+        Grid.Row="3"
+        Margin="14,8,14,0"
+        Padding="6,5"
+        CornerRadius="8,8,0,0"
+        Background="{DynamicResource VdfCardSubtleBrush}"
+        BorderBrush="{DynamicResource VdfCardBorderBrush}"
+        BorderThickness="1"
         IsVisible="{Binding IsListViewMode}">
       <Border.ContextMenu>
         <ContextMenu>
@@ -517,13 +538,14 @@
     </Border>
 
     <!-- ======== Results workspace (List view + Large Side-by-Side Compare) ======== -->
-    <Grid Grid.Row="3">
+    <Grid Grid.Row="4">
     <ListBox
         x:Name="ResultsList"
         IsVisible="{Binding IsListViewMode}"
         AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[A11y.Results.List]}"
         Classes="results"
         Background="Transparent"
+        Margin="14,0,14,0"
         Padding="0"
         TemplateApplied="OnResultsListTemplateApplied"
         ContainerPrepared="OnResultsContainerPrepared"
@@ -539,10 +561,12 @@
         <DataTemplate DataType="vm:ResultsGroupHeader">
           <Panel>
           <Border
-              Padding="6,5"
-              Background="{actipro:ThemeResource Container2BackgroundBrush}"
-              BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
-              BorderThickness="0,1,0,1">
+              Margin="0,6,0,2"
+              Padding="8,7"
+              CornerRadius="8"
+              Background="{DynamicResource VdfCardBrush}"
+              BorderBrush="{DynamicResource VdfCardBorderBrush}"
+              BorderThickness="1">
             <Border.ContextMenu>
               <ContextMenu>
                 <MenuItem
@@ -577,6 +601,12 @@
               </ContextMenu>
             </Border.ContextMenu>
             <DockPanel LastChildFill="True">
+              <Border
+                  DockPanel.Dock="Left"
+                  Width="3"
+                  CornerRadius="1.5"
+                  Margin="0,2,6,2"
+                  Background="{DynamicResource VdfAccentTextBrush}" />
               <Button
                   DockPanel.Dock="Left"
                   Classes="group-action chevron"
@@ -589,6 +619,7 @@
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4">
                 <Button
                     Classes="group-action"
+                    Foreground="{DynamicResource VdfAccentTextBrush}"
                     Command="{Binding $parent[UserControl].((vm:MainWindowVM)DataContext).OpenGroupInSideBySideCommand}"
                     CommandParameter="{Binding}"
                     Content="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.SideBySide]}" />
@@ -1056,9 +1087,9 @@
 
         <!-- ~~~~ Details panel (Tier 2 metadata, expanded via ⓘ) ~~~~ -->
         <DataTemplate DataType="vm:ResultsDetailsRow">
-          <Border Classes="detailsrow" Margin="36,2,16,6" Padding="14,8" CornerRadius="8"
-                  Background="{actipro:ThemeResource Container2BackgroundBrush}"
-                  BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
+          <Border Classes="detailsrow" Margin="36,2,16,6" Padding="14,8" CornerRadius="10"
+                  Background="{DynamicResource VdfCardSubtleBrush}"
+                  BorderBrush="{DynamicResource VdfCardBorderBrush}"
                   BorderThickness="1">
             <DockPanel LastChildFill="True">
               <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0">
@@ -1105,7 +1136,7 @@
     <Grid x:Name="SideBySidePanel"
           IsVisible="{Binding IsSideBySideMode}"
           RowDefinitions="Auto,Auto,Auto,*,Auto"
-          Margin="12,10,12,10">
+          Margin="14,10,14,10">
 
       <!-- Row 0: Group Navigator + Auto-next + Full Comparer + Undo -->
       <Border Grid.Row="0" Classes="fluent-card" Padding="12,8">
@@ -1294,9 +1325,9 @@
                     Background="{DynamicResource VdfPreviewCanvasBrush}"
                     BorderBrush="{DynamicResource VdfCardBorderBrush}"
                     BorderThickness="1"
-                    CornerRadius="8"
+                    CornerRadius="10"
                     ClipToBounds="True"
-                    MinHeight="240"
+                    MinHeight="280"
                     ToolTip.Tip="{Binding SideBySideLeftPath}">
               <Grid>
                 <Image Source="{Binding SideBySideLeftImage}"
@@ -1430,9 +1461,9 @@
                     Background="{DynamicResource VdfPreviewCanvasBrush}"
                     BorderBrush="{DynamicResource VdfCardBorderBrush}"
                     BorderThickness="1"
-                    CornerRadius="8"
+                    CornerRadius="10"
                     ClipToBounds="True"
-                    MinHeight="240"
+                    MinHeight="280"
                     ToolTip.Tip="{Binding SideBySideRightPath}">
               <Grid>
                 <Image Source="{Binding SideBySideRightImage}"
@@ -1563,11 +1594,10 @@
 
     <!-- ======== Action bar (appears with checked items) ======== -->
     <Border
-        Grid.Row="4"
-        Padding="10,7"
-        Background="{actipro:ThemeResource Container2BackgroundBrush}"
-        BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
-        BorderThickness="0,1,0,0"
+        Grid.Row="5"
+        Classes="studio-card"
+        Margin="14,6,14,8"
+        Padding="14,9"
         IsVisible="{Binding !!DuplicatesCheckedCounter}">
       <DockPanel LastChildFill="False">
         <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold">
@@ -1661,9 +1691,9 @@
          Checked count/size live in the action bar; scan progress lives in the
          Scanning state. Thumbnail loading (#791) stays visible here. ======== -->
     <Border
-        Grid.Row="5"
-        Padding="10,4"
-        BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
+        Grid.Row="6"
+        Padding="16,6"
+        BorderBrush="{DynamicResource VdfCardBorderBrush}"
         BorderThickness="0,1,0,0">
       <DockPanel LastChildFill="False">
         <StackPanel Orientation="Horizontal" Spacing="16">

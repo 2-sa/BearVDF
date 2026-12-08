@@ -187,7 +187,10 @@ namespace VDF.GUI.ViewModels {
 		int _ScanProgressValue;
 		public int ScanProgressValue {
 			get => _ScanProgressValue;
-			set => this.RaiseAndSetIfChanged(ref _ScanProgressValue, value);
+			set {
+				this.RaiseAndSetIfChanged(ref _ScanProgressValue, value);
+				this.RaisePropertyChanged(nameof(ScanProgressPercentText));
+			}
 		}
 		bool _IsBusy;
 		public bool IsBusy {
@@ -245,8 +248,15 @@ namespace VDF.GUI.ViewModels {
 		int _ScanProgressMaxValue = 100;
 		public int ScanProgressMaxValue {
 			get => _ScanProgressMaxValue;
-			set => this.RaiseAndSetIfChanged(ref _ScanProgressMaxValue, value);
+			set {
+				this.RaiseAndSetIfChanged(ref _ScanProgressMaxValue, value);
+				this.RaisePropertyChanged(nameof(ScanProgressPercentText));
+			}
 		}
+		public string ScanProgressPercentText =>
+			ScanProgressMaxValue > 0
+				? $"{Math.Clamp((int)Math.Round(ScanProgressValue * 100.0 / ScanProgressMaxValue), 0, 100)}%"
+				: "0%";
 		/// <summary>Per-drive rows of the Scanning state (mockup .drives); rows exist only while the analysis phase reports drive data.</summary>
 		public ScanDrivesPresenter ScanDrives { get; } = new(() => App.Lang["Scan.FilesPerSec"]);
 		string _ScanProgressCount = string.Empty;

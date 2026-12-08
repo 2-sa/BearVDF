@@ -52,6 +52,9 @@ namespace VDF.GUI.ViewModels {
 		public string LogWarningsChipText => $"{App.Lang["Log.Filter.Warnings"]} · {logWarningCount}";
 		public string LogErrorsChipText => $"{App.Lang["Log.Filter.Errors"]} · {logErrorCount}";
 		public string LogFileStatusText => $"{App.Lang["Log.FilePrefix"]} {Logger.LogFilePath}";
+		public int LogAlertCount => logWarningCount + logErrorCount;
+		public bool HasLogAlerts => LogAlertCount > 0;
+		public string LogAlertBadgeText => LogAlertCount.ToString();
 
 		string _LogSearchText = string.Empty;
 		public string LogSearchText {
@@ -109,6 +112,9 @@ namespace VDF.GUI.ViewModels {
 			LogRows = result.Rows;
 			this.RaisePropertyChanged(nameof(LogWarningsChipText));
 			this.RaisePropertyChanged(nameof(LogErrorsChipText));
+			this.RaisePropertyChanged(nameof(LogAlertCount));
+			this.RaisePropertyChanged(nameof(HasLogAlerts));
+			this.RaisePropertyChanged(nameof(LogAlertBadgeText));
 		}
 
 		public ReactiveCommand<Unit, Unit> ClearLogCommand => ReactiveCommand.Create(() => {

@@ -46,15 +46,28 @@ namespace VDF.GUI.ViewModels {
 		public bool ShowNavLog => NavLinks.Log;
 		public bool ShowNavSettings => NavLinks.Settings;
 
+		public string ActiveShellTitle => ActiveShellView switch {
+			ShellView.Settings => App.Lang["MainWindow.Tab.Settings"],
+			ShellView.Log => App.Lang["MainWindow.Tab.Log"],
+			_ when IsScanningState => App.Lang["Scan.Title"],
+			_ when IsReviewState => App.Lang["Results.Header.Title"],
+			_ => App.Lang["Shell.Scanner"],
+		};
+
 		void RaiseShellNavChanged() {
 			this.RaisePropertyChanged(nameof(ShowNavNewScan));
 			this.RaisePropertyChanged(nameof(ShowNavBackToResults));
 			this.RaisePropertyChanged(nameof(ShowNavLog));
 			this.RaisePropertyChanged(nameof(ShowNavSettings));
+			this.RaisePropertyChanged(nameof(ActiveShellTitle));
 		}
 
 		public ReactiveCommand<string, Unit> ShowShellViewCommand => ReactiveCommand.Create<string>(view => {
 			ActiveShellView = Enum.Parse<ShellView>(view);
+		});
+
+		public ReactiveCommand<Unit, Unit> ToggleQuickThemeCommand => ReactiveCommand.Create(() => {
+			SettingsFile.Instance.ThemeMode = Utils.Appearance.IsDarkNow ? ThemeMode.Light : ThemeMode.Dark;
 		});
 	}
 }

@@ -906,5 +906,14 @@
 	"Results.SideBySide.FeedbackMarkedLeft": "Левый файл отмечен на удаление",
 	"Results.SideBySide.FeedbackMarkedRight": "Правый файл отмечен на удаление",
 	"Settings.Row.SideBySideDefault.Title": "Режим просмотра рядом",
-	"Settings.Row.SideBySideDefault.Desc": "Просматривайте дубликаты в виде крупных изображений рядом с выбором в один клик и автопереходом."
+	"Settings.Row.SideBySideDefault.Desc": "Просматривайте дубликаты в виде крупных изображений рядом с выбором в один клик и автопереходом.",
+	"Setup.HeroSubtitle": "Выберите папки с медиафайлами и профиль поиска, затем запустите сканирование.",
+	"Shell.QuickTheme": "Переключить светлую или тёмную тему",
+	"Results.Header.Title": "Результаты поиска дубликатов",
+	"Results.Header.Summary": "{0} групп · {1} файлов",
+	"Scan.Card.Elapsed": "Прошло",
+	"Scan.Card.Remaining": "Осталось",
+	"Scan.Card.CurrentFile": "Текущий файл",
+	"Scan.Card.Drives": "Активность дисков",
+	"Scan.Card.Activity": "Журнал активности"
 }

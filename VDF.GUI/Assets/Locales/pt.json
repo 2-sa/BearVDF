@@ -906,5 +906,14 @@
 	"Results.SideBySide.FeedbackMarkedLeft": "Arquivo da esquerda marcado para exclusão",
 	"Results.SideBySide.FeedbackMarkedRight": "Arquivo da direita marcado para exclusão",
 	"Settings.Row.SideBySideDefault.Title": "Modo de revisão lado a lado",
-	"Settings.Row.SideBySideDefault.Desc": "Revise duplicatas como imagens grandes lado a lado com escolha em um clique e avanço automático."
+	"Settings.Row.SideBySideDefault.Desc": "Revise duplicatas como imagens grandes lado a lado com escolha em um clique e avanço automático.",
+	"Setup.HeroSubtitle": "Escolha as pastas de mídia e o perfil de detecção e inicie a verificação.",
+	"Shell.QuickTheme": "Alternar tema claro ou escuro",
+	"Results.Header.Title": "Resultados de duplicatas",
+	"Results.Header.Summary": "{0} grupos · {1} arquivos",
+	"Scan.Card.Elapsed": "Decorrido",
+	"Scan.Card.Remaining": "Restante",
+	"Scan.Card.CurrentFile": "Arquivo atual",
+	"Scan.Card.Drives": "Atividade dos discos",
+	"Scan.Card.Activity": "Atividade ao vivo"
 }

@@ -21,71 +21,80 @@
 
     <Window.Styles>
         <Style Selector="Border.card">
-            <Setter Property="Background" Value="{actipro:ThemeResource Container1BackgroundBrush}" />
-            <Setter Property="BorderBrush" Value="{actipro:ThemeResource Container3BorderBrush}" />
+            <Setter Property="Background" Value="{DynamicResource VdfCardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Padding" Value="14,12" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,14" />
         </Style>
         <Style Selector="TextBlock.cardtitle">
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="12.5" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Opacity" Value="{DynamicResource VdfTextMutedOpacity}" />
+            <Setter Property="Foreground" Value="{DynamicResource VdfAccentTextBrush}" />
         </Style>
         <Style Selector="TextBlock.fieldlabel">
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
         <Style Selector="TextBlock.note">
-            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontSize" Value="11.5" />
             <Setter Property="FontStyle" Value="Italic" />
             <Setter Property="Opacity" Value="{DynamicResource VdfTextMutedOpacity}" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
         <Style Selector="Button.mini">
             <Setter Property="FontSize" Value="12" />
-            <Setter Property="Padding" Value="10,3" />
+            <Setter Property="Padding" Value="10,4" />
         </Style>
         <Style Selector="ListBox.pathlist">
             <Setter Property="MinHeight" Value="72" />
             <Setter Property="MaxHeight" Value="140" />
-            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="CornerRadius" Value="8" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="BorderBrush" Value="{actipro:ThemeResource Container3BorderBrush}" />
+            <Setter Property="Background" Value="{DynamicResource VdfCardSubtleBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
         </Style>
     </Window.Styles>
 
-    <Grid
-        Margin="16"
-        RowDefinitions="Auto,*,Auto"
-        RowSpacing="12">
+    <Grid RowDefinitions="Auto,*,Auto">
 
         <!--  preset bar  -->
-        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
-            <TextBlock
-                VerticalAlignment="Center"
-                Text="{Binding Source={x:Static app:App.Lang}, Path=[Preset.Label]}" />
-            <ComboBox
-                AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[Preset.Label]}"
-                Grid.Column="1"
-                HorizontalAlignment="Stretch"
-                ItemsSource="{Binding CustomSelectionPresets}"
-                SelectedItem="{Binding SelectedPreset}">
-                <ComboBox.DisplayMemberBinding>
-                    <Binding Path="Name" DataType="data:CustomSelectionPreset" />
-                </ComboBox.DisplayMemberBinding>
-            </ComboBox>
-            <Button
-                Grid.Column="2"
-                Command="{Binding SavePresetCommand}"
-                Content="{Binding Source={x:Static app:App.Lang}, Path=[Preset.Save]}" />
-            <Button
-                Grid.Column="3"
-                Command="{Binding DeletePresetCommand}"
-                Content="{Binding Source={x:Static app:App.Lang}, Path=[Preset.Delete]}" />
-        </Grid>
+        <Border
+            Grid.Row="0"
+            Margin="18,16,18,10"
+            Padding="12,10"
+            CornerRadius="10"
+            Background="{DynamicResource VdfCardSubtleBrush}"
+            BorderBrush="{DynamicResource VdfCardBorderBrush}"
+            BorderThickness="1">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontWeight="SemiBold"
+                    Text="{Binding Source={x:Static app:App.Lang}, Path=[Preset.Label]}" />
+                <ComboBox
+                    AutomationProperties.Name="{Binding Source={x:Static app:App.Lang}, Path=[Preset.Label]}"
+                    Grid.Column="1"
+                    HorizontalAlignment="Stretch"
+                    ItemsSource="{Binding CustomSelectionPresets}"
+                    SelectedItem="{Binding SelectedPreset}">
+                    <ComboBox.DisplayMemberBinding>
+                        <Binding Path="Name" DataType="data:CustomSelectionPreset" />
+                    </ComboBox.DisplayMemberBinding>
+                </ComboBox>
+                <Button
+                    Grid.Column="2"
+                    Command="{Binding SavePresetCommand}"
+                    Content="{Binding Source={x:Static app:App.Lang}, Path=[Preset.Save]}" />
+                <Button
+                    Grid.Column="3"
+                    Command="{Binding DeletePresetCommand}"
+                    Content="{Binding Source={x:Static app:App.Lang}, Path=[Preset.Delete]}" />
+            </Grid>
+        </Border>
 
         <ScrollViewer
             Grid.Row="1"
+            Margin="18,0,18,14"
             HorizontalScrollBarVisibility="Disabled"
             VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="12">
@@ -274,28 +283,32 @@
         </ScrollViewer>
 
         <!--  footer  -->
-        <Grid
+        <Border
             Grid.Row="2"
-            ColumnDefinitions="Auto,Auto,*,Auto,Auto"
-            ColumnSpacing="8">
-            <Button Command="{Binding SaveCommand}" Content="{Binding Source={x:Static app:App.Lang}, Path=[Dialog.SaveToFile]}" />
-            <Button
-                Grid.Column="1"
-                Command="{Binding LoadCommand}"
-                Content="{Binding Source={x:Static app:App.Lang}, Path=[Dialog.LoadFromFile]}" />
-            <Button
-                Grid.Column="3"
-                MinWidth="100"
-                Classes="accent"
-                Command="{Binding SelectCommand}"
-                Content="{Binding Source={x:Static app:App.Lang}, Path=[CustomSelection.Select]}"
-                IsDefault="True" />
-            <Button
-                Grid.Column="4"
-                MinWidth="100"
-                Command="{Binding CancelCommand}"
-                Content="{Binding Source={x:Static app:App.Lang}, Path=[Dialog.Close]}"
-                IsCancel="True" />
-        </Grid>
+            Padding="18,12"
+            Background="{DynamicResource VdfCardSubtleBrush}"
+            BorderBrush="{DynamicResource VdfCardBorderBrush}"
+            BorderThickness="0,1,0,0">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="8">
+                <Button Command="{Binding SaveCommand}" Content="{Binding Source={x:Static app:App.Lang}, Path=[Dialog.SaveToFile]}" />
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding LoadCommand}"
+                    Content="{Binding Source={x:Static app:App.Lang}, Path=[Dialog.LoadFromFile]}" />
+                <Button
+                    Grid.Column="3"
+                    MinWidth="100"
+                    Classes="solid primary"
+                    Command="{Binding SelectCommand}"
+                    Content="{Binding Source={x:Static app:App.Lang}, Path=[CustomSelection.Select]}"
+                    IsDefault="True" />
+                <Button
+                    Grid.Column="4"
+                    MinWidth="100"
+                    Command="{Binding CancelCommand}"
+                    Content="{Binding Source={x:Static app:App.Lang}, Path=[Dialog.Close]}"
+                    IsCancel="True" />
+            </Grid>
+        </Border>
     </Grid>
 </Window>

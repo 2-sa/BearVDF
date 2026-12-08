@@ -19,11 +19,11 @@
           <Border Background="{DynamicResource VdfCardBrush}"
                   BorderBrush="{DynamicResource VdfCardBorderBrush}"
                   BorderThickness="1"
-                  CornerRadius="8"
-                  Padding="16,12"
-                  Margin="0,0,0,6">
+                  CornerRadius="10"
+                  Padding="18,14"
+                  Margin="0,0,0,8">
             <Grid ColumnDefinitions="*,Auto">
-              <StackPanel Grid.Column="0" Margin="0,0,18,0" Spacing="2" VerticalAlignment="Center">
+              <StackPanel Grid.Column="0" Margin="0,0,18,0" Spacing="3" VerticalAlignment="Center">
                 <TextBlock FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"
                            Text="{TemplateBinding Title}" />
                 <TextBlock FontSize="12.5" Opacity="{DynamicResource VdfTextDim75Opacity}" TextWrapping="Wrap" MaxWidth="470"
@@ -47,10 +47,6 @@
       <Setter Property="Opacity" Value="0.55" />
     </Style>
 
-    <!-- left nav items: a ListBox, so the sections can be reached and switched from the
-         keyboard (Tab into the list, arrow keys between sections) and a screen reader
-         announces "Matching, 2 of 11, selected". The item template is our own, so the look
-         is exactly the mockup's .navitem and nothing of the theme's list styling shows. -->
     <Style Selector="ListBox.settingsnav">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderThickness" Value="0" />
@@ -58,9 +54,9 @@
     </Style>
     <Style Selector="ListBox.settingsnav ListBoxItem">
       <Setter Property="Background" Value="Transparent" />
-      <Setter Property="CornerRadius" Value="7" />
-      <Setter Property="Padding" Value="14,8" />
-      <Setter Property="Margin" Value="0,0,0,2" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="10,9,14,9" />
+      <Setter Property="Margin" Value="0,0,0,3" />
       <Setter Property="MinHeight" Value="0" />
       <Setter Property="Cursor" Value="Hand" />
       <Setter Property="FontSize" Value="13.5" />
@@ -70,14 +66,14 @@
           <Border Background="{TemplateBinding Background}"
                   CornerRadius="{TemplateBinding CornerRadius}"
                   Padding="{TemplateBinding Padding}">
-            <!-- Deliberately NOT named PART_ContentPresenter: the theme's selection and
-                 hover styles address that part by name (as style triggers, which outrank
-                 anything set in a template) and painted their own highlight and text
-                 color into the item. -->
-            <ContentPresenter x:Name="NavContent"
-                              Opacity="{DynamicResource VdfTextDim75Opacity}"
-                              Content="{TemplateBinding Content}"
-                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <Border x:Name="NavPill" Grid.Column="0" Width="3" Height="14" CornerRadius="2"
+                      Background="Transparent" VerticalAlignment="Center" />
+              <ContentPresenter x:Name="NavContent" Grid.Column="1"
+                                Opacity="{DynamicResource VdfTextDim75Opacity}"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Grid>
           </Border>
         </ControlTemplate>
       </Setter>
@@ -90,26 +86,26 @@
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="Foreground" Value="{DynamicResource VdfAccentTextBrush}" />
     </Style>
+    <Style Selector="ListBox.settingsnav ListBoxItem:selected /template/ Border#NavPill">
+      <Setter Property="Background" Value="{DynamicResource VdfAccentTextBrush}" />
+    </Style>
     <Style Selector="ListBox.settingsnav ListBoxItem:selected /template/ ContentPresenter#NavContent">
       <Setter Property="Opacity" Value="1" />
     </Style>
 
-    <!-- captions: section names in search mode, subsection groups in normal mode -->
     <Style Selector="TextBlock.sectioncaption">
       <Setter Property="FontSize" Value="12" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="Opacity" Value="{DynamicResource VdfTextMutedOpacity}" />
-      <Setter Property="Margin" Value="0,18,0,4" />
+      <Setter Property="Margin" Value="0,18,0,6" />
     </Style>
     <Style Selector="TextBlock.subcaption">
       <Setter Property="FontSize" Value="12" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="Opacity" Value="{DynamicResource VdfTextMutedOpacity}" />
-      <Setter Property="Margin" Value="0,22,0,2" />
+      <Setter Property="Margin" Value="0,20,0,6" />
     </Style>
 
-    <!-- shortcut capture box: themed here, its colors used to be hard-coded for dark in code
-         (light gray text, white border: 1.7:1 on the light theme) -->
     <Style Selector="views|HotKeyBox">
       <Setter Property="BorderBrush" Value="{actipro:ThemeResource Container4BorderBrush}" />
     </Style>
@@ -132,14 +128,14 @@
   </UserControl.Styles>
 
   <Grid RowDefinitions="*,Auto" IsEnabled="{Binding !IsScanning}">
-    <Grid Grid.Row="0" ColumnDefinitions="210,*">
+    <Grid Grid.Row="0" ColumnDefinitions="224,*">
 
-      <!-- ===== left nav (mockup .set-nav) ===== -->
+      <!-- ===== Studio Settings Nav Rail ===== -->
       <Border Grid.Column="0"
-              Background="{actipro:ThemeResource Container2BackgroundBrush}"
-              BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
+              Background="{DynamicResource VdfCardSubtleBrush}"
+              BorderBrush="{DynamicResource VdfCardBorderBrush}"
               BorderThickness="0,0,1,0"
-              Padding="10,14">
+              Padding="12,18">
         <ListBox x:Name="NavList" Classes="settingsnav"
                  AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tab.Settings]}"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
@@ -158,16 +154,15 @@
         </ListBox>
       </Border>
 
-      <!-- ===== main column (mockup .set-main) ===== -->
-      <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="30,22,30,0" MaxWidth="760"
+      <!-- ===== Studio Settings Main Column ===== -->
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="30,24,30,0" MaxWidth="780"
             HorizontalAlignment="Left">
 
-        <!-- header: section title + search box -->
-        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,6">
+        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,14">
           <TextBlock x:Name="HeaderTitle" DockPanel.Dock="Left"
-                     FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"
+                     FontSize="22" FontWeight="Bold" VerticalAlignment="Center"
                      Text="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Settings.Scanning]}" />
-          <TextBox x:Name="SearchBox" DockPanel.Dock="Right" Width="220" VerticalAlignment="Center"
+          <TextBox x:Name="SearchBox" DockPanel.Dock="Right" Width="250" VerticalAlignment="Center"
                    PlaceholderText="{Binding Source={x:Static local:App.Lang}, Path=[Settings.SearchPlaceholder]}"
                    Text="{Binding SettingsSearchQuery, Mode=TwoWay}" />
         </DockPanel>

@@ -66,13 +66,15 @@
 
   <Grid RowDefinitions="Auto,*,Auto">
 
-    <!-- ======== Toolbar: severity chips · search · copy/save/clear (mockup .rtoolbar) ======== -->
+    <!-- ======== Toolbar: severity chips · search · copy/save/clear ======== -->
     <Border
         Grid.Row="0"
-        Padding="8,6"
-        Background="{actipro:ThemeResource Container2BackgroundBrush}"
-        BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
-        BorderThickness="0,0,0,1">
+        Margin="16,12,16,8"
+        Padding="12,9"
+        Background="{DynamicResource VdfCardBrush}"
+        BorderBrush="{DynamicResource VdfCardBorderBrush}"
+        BorderThickness="1"
+        CornerRadius="12">
       <Grid ColumnDefinitions="*,Auto">
         <WrapPanel Grid.Column="0" VerticalAlignment="Center">
           <ToggleButton
@@ -102,9 +104,9 @@
               Command="{Binding SetLogFilterCommand}"
               CommandParameter="Errors"
               Content="{Binding LogErrorsChipText}" />
-          <Border Width="1" Height="20" Margin="10,0" Background="{actipro:ThemeResource Container3BorderBrush}" />
+          <Border Width="1" Height="20" Margin="10,0" Background="{DynamicResource VdfCardBorderBrush}" />
           <TextBox
-              MinWidth="180" FontSize="12"
+              MinWidth="200" FontSize="12"
               Text="{Binding LogSearchText}"
               PlaceholderText="{Binding Source={x:Static local:App.Lang}, Path=[Log.SearchWatermark]}" />
         </WrapPanel>
@@ -126,11 +128,18 @@
       </Grid>
     </Border>
 
-    <!-- ======== Log list: session separators + rows (mockup .log-list) ======== -->
+    <!-- ======== Log list Card ======== -->
+    <Border
+        Grid.Row="1"
+        Margin="16,0,16,8"
+        Background="{DynamicResource VdfCardBrush}"
+        BorderBrush="{DynamicResource VdfCardBorderBrush}"
+        BorderThickness="1"
+        CornerRadius="12"
+        ClipToBounds="True">
     <ListBox
         AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[MainWindow.Tab.Log]}"
         x:Name="LogListBox"
-        Grid.Row="1"
         Classes="log"
         Padding="0,8"
         ItemsSource="{Binding LogRows}"
@@ -146,7 +155,6 @@
         </ContextMenu>
       </ListBox.ContextMenu>
       <ListBox.DataTemplates>
-        <!-- session separator: "Scan · today 09:41 ————————" -->
         <DataTemplate DataType="data:LogSessionRow">
           <Grid ColumnDefinitions="Auto,*" Margin="20,12,20,6">
             <TextBlock
@@ -160,12 +168,11 @@
                 Height="1"
                 Margin="12,0,0,0"
                 VerticalAlignment="Center"
-                Background="{actipro:ThemeResource Container3BorderBrush}" />
+                Background="{DynamicResource VdfCardBorderBrush}" />
           </Grid>
         </DataTemplate>
-        <!-- log row: time · dot · message · ×N chip -->
         <DataTemplate DataType="data:LogMessageRow">
-          <Grid ColumnDefinitions="66,10,*,Auto" Margin="20,1.5">
+          <Grid ColumnDefinitions="66,10,*,Auto" Margin="20,2">
             <ToolTip.Tip>
               <TextBlock MaxWidth="800" TextWrapping="Wrap" Text="{Binding TooltipMessage}" />
             </ToolTip.Tip>
@@ -208,12 +215,13 @@
         </DataTemplate>
       </ListBox.DataTemplates>
     </ListBox>
+    </Border>
 
-    <!-- ======== Status line: log file location (mockup .statusline) ======== -->
+    <!-- ======== Status line: log file location ======== -->
     <Border
         Grid.Row="2"
-        Padding="24,6"
-        BorderBrush="{actipro:ThemeResource Container3BorderBrush}"
+        Padding="20,7"
+        BorderBrush="{DynamicResource VdfCardBorderBrush}"
         BorderThickness="0,1,0,0">
       <TextBlock
           FontSize="12"
