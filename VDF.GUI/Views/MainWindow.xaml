@@ -100,7 +100,9 @@
                             </Grid>
                         </Button>
 
-                        <Border Classes="studio-inset" Padding="12,10">
+                        <Border BorderBrush="{DynamicResource VdfCardBorderBrush}"
+                                BorderThickness="0,1,0,0"
+                                Padding="8,12,8,2">
                             <StackPanel Spacing="4">
                                 <TextBlock
                                     FontSize="12"
@@ -108,13 +110,13 @@
                                     TextWrapping="Wrap"
                                     Text="{Binding DatabaseInfoText}" />
                                 <TextBlock
-                                    FontSize="11.5"
+                                    FontSize="12"
                                     Opacity="{DynamicResource VdfTextSecondaryOpacity}"
                                     TextWrapping="Wrap"
                                     IsVisible="{Binding Source={x:Static Settings:SettingsFile.Instance}, Path=RememberDeletedContent}"
                                     Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.RememberingDeletedOn]}" />
                                 <TextBlock
-                                    FontSize="11.5"
+                                    FontSize="12"
                                     Opacity="{DynamicResource VdfTextSecondaryOpacity}"
                                     TextWrapping="Wrap"
                                     IsVisible="{Binding Source={x:Static Settings:SettingsFile.Instance}, Path=!RememberDeletedContent}"
@@ -124,17 +126,17 @@
                     </StackPanel>
 
                     <!-- Top Brand Identity + Primary Navigation Items -->
-                    <StackPanel Spacing="16">
-                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="4,4,4,2">
-                            <Border Width="32" Height="32" CornerRadius="9"
+                    <StackPanel Spacing="18">
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="6,6,6,0">
+                            <Border Width="30" Height="30" CornerRadius="8"
                                     Background="{DynamicResource VdfPrimaryButtonBrush}">
-                                <PathIcon Width="16" Height="16"
+                                <PathIcon Width="15" Height="15"
                                           Foreground="{DynamicResource VdfPrimaryButtonForeground}"
                                           Data="M3,4 H11 V12 H3 Z M9,8 H17 V16 H9 Z" />
                             </Border>
-                            <StackPanel VerticalAlignment="Center" Spacing="1">
-                                <TextBlock FontSize="14.5" FontWeight="Bold" Text="BearVDF" />
-                                <TextBlock FontSize="11" Opacity="{DynamicResource VdfTextDim80Opacity}"
+                            <StackPanel VerticalAlignment="Center" Spacing="0">
+                                <TextBlock FontSize="17" FontWeight="Bold" Text="BearVDF" />
+                                <TextBlock FontSize="11.5" Opacity="{DynamicResource VdfTextSecondaryOpacity}"
                                            Text="{Binding Source={x:Static utils:VersionInfo.ShortDisplay}}" />
                             </StackPanel>
                         </StackPanel>

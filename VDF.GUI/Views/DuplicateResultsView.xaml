@@ -231,57 +231,43 @@
       </DockPanel>
     </Border>
 
-    <!-- ======== Row 1: Studio Results Hero Header + Prominent View Switcher ======== -->
-    <Border
-        Grid.Row="1"
-        Margin="14,10,14,0"
-        Padding="16,11"
-        Background="{DynamicResource VdfCardBrush}"
-        BorderBrush="{DynamicResource VdfCardBorderBrush}"
-        BorderThickness="1"
-        CornerRadius="12">
-      <DockPanel LastChildFill="True">
-        <Border DockPanel.Dock="Right" Classes="segmented-host" Margin="12,0,0,0" VerticalAlignment="Center">
-          <StackPanel Orientation="Horizontal" Spacing="3">
-            <Button x:Name="ListModeButton"
-                    Classes="segmented"
-                    Classes.active="{Binding IsListViewMode}"
-                    Command="{Binding SetResultsViewModeCommand}"
-                    CommandParameter="List"
-                    AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.List]}">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <PathIcon Width="13" Height="13" Data="M2,3 H18 V5.5 H2 Z M2,8.75 H18 V11.25 H2 Z M2,14.5 H18 V17 H2 Z" />
-                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.List]}" />
-              </StackPanel>
-            </Button>
-            <Button x:Name="SideBySideModeButton"
-                    Classes="segmented"
-                    Classes.active="{Binding IsSideBySideMode}"
-                    Command="{Binding SetResultsViewModeCommand}"
-                    CommandParameter="SideBySide"
-                    AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.SideBySide]}">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <PathIcon Width="13" Height="13" Data="M2,3 H9 V17 H2 Z M11,3 H18 V17 H11 Z" />
-                <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.SideBySide]}" />
-              </StackPanel>
-            </Button>
-          </StackPanel>
-        </Border>
-        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-          <TextBlock FontSize="18" FontWeight="Bold" VerticalAlignment="Center"
-                     Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.Header.Title]}" />
-          <Border Classes="studio-badge"
-                  Background="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}"
-                  BorderBrush="{DynamicResource VdfCardBorderBrush}"
-                  BorderThickness="1"
-                  IsVisible="{Binding HasResultsGroups}">
-            <TextBlock FontSize="12" FontWeight="SemiBold"
-                       Foreground="{DynamicResource VdfAccentTextBrush}"
-                       Text="{Binding ResultsSummaryText}" />
-          </Border>
+    <!-- ======== Row 1: Editorial Results Header + Segmented View Switcher ======== -->
+    <DockPanel Grid.Row="1" Margin="18,14,18,4" LastChildFill="True">
+      <Border DockPanel.Dock="Right" Classes="segmented-host" Margin="12,0,0,0" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="3">
+          <Button x:Name="ListModeButton"
+                  Classes="segmented"
+                  Classes.active="{Binding IsListViewMode}"
+                  Command="{Binding SetResultsViewModeCommand}"
+                  CommandParameter="List"
+                  AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.List]}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <PathIcon Width="13" Height="13" Data="M2,3 H18 V5.5 H2 Z M2,8.75 H18 V11.25 H2 Z M2,14.5 H18 V17 H2 Z" />
+              <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.List]}" />
+            </StackPanel>
+          </Button>
+          <Button x:Name="SideBySideModeButton"
+                  Classes="segmented"
+                  Classes.active="{Binding IsSideBySideMode}"
+                  Command="{Binding SetResultsViewModeCommand}"
+                  CommandParameter="SideBySide"
+                  AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.SideBySide]}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <PathIcon Width="13" Height="13" Data="M2,3 H9 V17 H2 Z M11,3 H18 V17 H11 Z" />
+              <TextBlock VerticalAlignment="Center" Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.ViewMode.SideBySide]}" />
+            </StackPanel>
+          </Button>
         </StackPanel>
-      </DockPanel>
-    </Border>
+      </Border>
+      <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+        <TextBlock FontSize="22" FontWeight="Bold" VerticalAlignment="Center"
+                   Text="{Binding Source={x:Static local:App.Lang}, Path=[Results.Header.Title]}" />
+        <TextBlock FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                   Opacity="{DynamicResource VdfTextSecondaryOpacity}"
+                   IsVisible="{Binding HasResultsGroups}"
+                   Text="{Binding ResultsSummaryText}" />
+      </StackPanel>
+    </DockPanel>
 
     <!-- ======== Row 2: Inset Filter & Sort Toolbar ======== -->
     <Border
@@ -1327,7 +1313,7 @@
                     BorderThickness="1"
                     CornerRadius="10"
                     ClipToBounds="True"
-                    MinHeight="280"
+                    MinHeight="320"
                     ToolTip.Tip="{Binding SideBySideLeftPath}">
               <Grid>
                 <Image Source="{Binding SideBySideLeftImage}"
@@ -1463,7 +1449,7 @@
                     BorderThickness="1"
                     CornerRadius="10"
                     ClipToBounds="True"
-                    MinHeight="280"
+                    MinHeight="320"
                     ToolTip.Tip="{Binding SideBySideRightPath}">
               <Grid>
                 <Image Source="{Binding SideBySideRightImage}"

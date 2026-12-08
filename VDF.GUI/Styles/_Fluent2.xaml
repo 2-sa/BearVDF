@@ -36,9 +36,7 @@
 
     <Style Selector="Border.shell-content">
         <Setter Property="Background" Value="{DynamicResource VdfShellContentBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1,1,0,0" />
-        <Setter Property="CornerRadius" Value="14,0,0,0" />
+        <Setter Property="BorderThickness" Value="0" />
     </Style>
 
     <!-- Live Windows 11 Mica translucency (only enabled at runtime when mica-active is set) -->
@@ -49,24 +47,23 @@
         <Setter Property="Background" Value="{DynamicResource VdfShellContentMicaBrush}" />
     </Style>
 
-    <!-- Studio Surface Containers -->
+    <!-- Editorial Surface Containers (single-level surfaces, no nested card cages) -->
     <Style Selector="Border.fluent-card">
         <Setter Property="Background" Value="{DynamicResource VdfCardBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="CornerRadius" Value="10" />
     </Style>
     <Style Selector="Border.studio-card">
         <Setter Property="Background" Value="{DynamicResource VdfCardBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="CornerRadius" Value="10" />
     </Style>
     <Style Selector="Border.studio-inset">
         <Setter Property="Background" Value="{DynamicResource VdfCardSubtleBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="8" />
     </Style>
     <Style Selector="Border.studio-badge">
         <Setter Property="CornerRadius" Value="999" />

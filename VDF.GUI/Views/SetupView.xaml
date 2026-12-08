@@ -15,22 +15,22 @@
 
   <UserControl.Styles>
     <Style Selector="TextBlock.paneltitle">
-      <Setter Property="FontSize" Value="14" />
+      <Setter Property="FontSize" Value="15.5" />
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <Style Selector="Border.foldercard">
       <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="CornerRadius" Value="9" />
       <Setter Property="Padding" Value="12,10" />
-      <Setter Property="Background" Value="{DynamicResource VdfCardSubtleBrush}" />
+      <Setter Property="Background" Value="{DynamicResource VdfCardBrush}" />
     </Style>
     <Style Selector="Border.profilecard">
       <Setter Property="BorderBrush" Value="{DynamicResource VdfCardBorderBrush}" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="CornerRadius" Value="9" />
       <Setter Property="Padding" Value="14,11" />
-      <Setter Property="Background" Value="{DynamicResource VdfCardSubtleBrush}" />
+      <Setter Property="Background" Value="{DynamicResource VdfCardBrush}" />
       <Setter Property="Cursor" Value="Hand" />
     </Style>
     <Style Selector="Border.profilecard.active">
@@ -54,18 +54,18 @@
 
   <Grid RowDefinitions="Auto,Auto,*,Auto">
 
-    <!-- ======== Hero Page Header ======== -->
-    <StackPanel Grid.Row="0" Margin="28,22,28,0" Spacing="4">
-      <TextBlock FontSize="22" FontWeight="Bold"
+    <!-- ======== Page Header ======== -->
+    <StackPanel Grid.Row="0" Margin="32,22,32,0" Spacing="4">
+      <TextBlock FontSize="24" FontWeight="Bold"
                  Text="{Binding Source={x:Static local:App.Lang}, Path=[Shell.Scanner]}" />
       <TextBlock FontSize="13.5" Opacity="{DynamicResource VdfTextSecondaryOpacity}" TextWrapping="Wrap"
                  Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.HeroSubtitle]}" />
     </StackPanel>
 
-    <!-- ======== Studio InfoBar Notice & Welcome Strips ======== -->
-    <StackPanel Grid.Row="1" Spacing="8" Margin="28,14,28,0">
+    <!-- ======== Inline Notices ======== -->
+    <StackPanel Grid.Row="1" Spacing="8" Margin="32,14,32,0">
       <Border
-          CornerRadius="10"
+          CornerRadius="8"
           Padding="14,10"
           Background="{DynamicResource VdfGoodSoftBrush}"
           BorderBrush="{DynamicResource VdfGoodBorderBrush}"
@@ -94,7 +94,7 @@
       </Border>
 
       <Border
-          CornerRadius="10"
+          CornerRadius="8"
           Padding="14,10"
           Background="{DynamicResource VdfCardSubtleBrush}"
           BorderBrush="{DynamicResource VdfCardBorderBrush}"
@@ -125,213 +125,186 @@
       </Border>
     </StackPanel>
 
-    <!-- ======== Main 2-Card Studio Setup Workspace ======== -->
-    <Grid Grid.Row="2" ColumnDefinitions="1.22*,18,*" Margin="28,16,28,18">
+    <!-- ======== Editorial 2-Column Workspace (separated by 1px hairline) ======== -->
+    <Grid Grid.Row="2" ColumnDefinitions="1.25*,1,*" Margin="32,20,32,18">
 
-      <!-- Left Card: Media Sources -->
-      <Border Grid.Column="0" Classes="studio-card" Padding="22,20">
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-          <StackPanel>
-            <DockPanel LastChildFill="True" Margin="0,0,0,14">
-              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
-                <Button
-                    FontSize="12.5"
-                    Padding="12,6"
-                    Command="{Binding AddIncludesToListCommand}"
-                    Content="{Binding Source={x:Static local:App.Lang}, Path=[Setup.AddFolder]}" />
-                <Button
-                    FontSize="12.5"
-                    Padding="12,6"
-                    Command="{Binding AddBlacklistToListCommand}"
-                    Content="{Binding Source={x:Static local:App.Lang}, Path=[Setup.AddExcluded]}" />
-              </StackPanel>
-              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                <Border Width="28" Height="28" CornerRadius="7"
-                        Background="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}">
-                  <PathIcon Width="14" Height="14"
-                            Foreground="{DynamicResource VdfAccentTextBrush}"
-                            Data="M2,5 C2,3.9 2.9,3 4,3 H8.5 L10.5,5 H16 C17.1,5 18,5.9 18,7 V15 C18,16.1 17.1,17 16,17 H4 C2.9,17 2,16.1 2,15 Z" />
-                </Border>
-                <TextBlock Classes="paneltitle" VerticalAlignment="Center"
-                           Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.WhereToLook]}" />
-              </StackPanel>
-            </DockPanel>
-
-            <!-- Hero Dashed Drop Zone -->
-            <Grid Margin="0,0,0,14" MinHeight="82">
-              <Rectangle
-                  Stroke="{DynamicResource VdfCardBorderBrush}"
-                  StrokeThickness="1.5"
-                  StrokeDashArray="5,3"
-                  RadiusX="12" RadiusY="12"
-                  Fill="{DynamicResource VdfCardSubtleBrush}" />
-              <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="18,14">
-                <Border Width="34" Height="34" CornerRadius="999" HorizontalAlignment="Center"
-                        Background="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}">
-                  <PathIcon Width="16" Height="16"
-                            Foreground="{DynamicResource VdfAccentTextBrush}"
-                            Data="M9,3 H11 V9 H17 V11 H11 V17 H9 V11 H3 V9 H9 Z" />
-                </Border>
-                <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center">
-                  <TextBlock FontSize="13" Opacity="{DynamicResource VdfTextDim85Opacity}" FontWeight="SemiBold"
-                             Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Drop.Bold]}" />
-                  <TextBlock FontSize="13" Opacity="{DynamicResource VdfTextSecondaryOpacity}"
-                             Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Drop.Text]}" />
-                  <Button Classes="hyperlink" FontSize="13" VerticalAlignment="Center"
-                          Command="{Binding AddIncludesToListCommand}"
-                          Content="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Drop.Browse]}" />
-                </StackPanel>
-              </StackPanel>
-            </Grid>
-
-            <ItemsControl ItemsSource="{Binding SetupFolders}"
-                          AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Setup.WhereToLook]}">
-              <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                  <StackPanel Spacing="8" />
-                </ItemsPanelTemplate>
-              </ItemsControl.ItemsPanel>
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="vm:SetupFolderVM">
-                  <Border Classes="foldercard" Opacity="{Binding IsExcluded, Converter={StaticResource ExcludedOpacityConverter}}">
-                    <DockPanel LastChildFill="True">
-                      <Border DockPanel.Dock="Left" Width="38" Height="38" CornerRadius="9"
-                              Classes="drivechip"
-                              Classes.excluded="{Binding IsExcluded}">
-                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   FontWeight="Bold" FontSize="12" Text="{Binding DriveLabel}" />
-                      </Border>
-                      <Button DockPanel.Dock="Right"
-                              Classes="subtle"
-                              VerticalAlignment="Center" Padding="7,4"
-                              Command="{Binding $parent[UserControl].((vm:MainWindowVM)DataContext).RemoveSetupFolderCommand}"
-                              CommandParameter="{Binding}"
-                              ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[Setup.RemoveFolder]}">
-                        <AutomationProperties.Name>
-                          <MultiBinding StringFormat="{}{0}: {1}">
-                            <Binding Source="{x:Static local:App.Lang}" Path="[Setup.RemoveFolder]" />
-                            <Binding Path="Path" />
-                          </MultiBinding>
-                        </AutomationProperties.Name>
-                        <TextBlock Text="✕" FontSize="13" Opacity="{DynamicResource VdfTextDim80Opacity}" />
-                      </Button>
-                      <Button DockPanel.Dock="Right"
-                              Classes="hyperlink"
-                              FontSize="12"
-                              VerticalAlignment="Center"
-                              Margin="6,0"
-                              IsVisible="{Binding ShowCountNow}"
-                              Command="{Binding $parent[UserControl].((vm:MainWindowVM)DataContext).CountFolderNowCommand}"
-                              CommandParameter="{Binding}"
-                              Content="{Binding Source={x:Static local:App.Lang}, Path=[Setup.CountNow]}" />
-                      <StackPanel Margin="12,0,6,0" VerticalAlignment="Center" Spacing="2">
-                        <TextBlock FontSize="13.5" FontWeight="SemiBold"
-                                   TextTrimming="CharacterEllipsis"
-                                   Text="{Binding Path}" ToolTip.Tip="{Binding Path}" />
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                          <ProgressBar Width="44" Height="4" IsIndeterminate="True"
-                                       IsVisible="{Binding IsCounting}" VerticalAlignment="Center" />
-                          <TextBlock FontSize="12" Opacity="{DynamicResource VdfTextSecondaryOpacity}" Text="{Binding MetaText}" />
-                        </StackPanel>
-                      </StackPanel>
-                    </DockPanel>
-                  </Border>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </StackPanel>
-        </ScrollViewer>
-      </Border>
-
-      <!-- Right Card: Detection Profiles & Scan CTA -->
-      <Border Grid.Column="2" Classes="studio-card" Padding="22,20">
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-          <StackPanel>
-            <DockPanel LastChildFill="True" Margin="0,0,0,14">
+      <!-- Left Column: Media Sources -->
+      <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Disabled" Padding="0,0,22,0">
+        <StackPanel>
+          <DockPanel LastChildFill="True" Margin="0,0,0,14">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
               <Button
-                  DockPanel.Dock="Right"
-                  Classes="hyperlink"
-                  FontSize="12.5"
-                  VerticalAlignment="Center"
-                  Click="OnAdvancedSettingsClick"
-                  Content="{Binding Source={x:Static local:App.Lang}, Path=[Setup.AdvancedSettings]}" />
-              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                <Border Width="28" Height="28" CornerRadius="7"
-                        Background="{actipro:ThemeResource ControlBackgroundBrushSoftAccent}">
-                  <PathIcon Width="14" Height="14"
-                            Foreground="{DynamicResource VdfAccentTextBrush}"
-                            Data="M4,4 H16 V6.5 H4 Z M4,8.75 H12 V11.25 H4 Z M4,13.5 H16 V16 H4 Z" />
-                </Border>
-                <TextBlock Classes="paneltitle" VerticalAlignment="Center"
-                           Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.WhatToLookFor]}" />
-              </StackPanel>
-            </DockPanel>
+                  FontSize="13"
+                  Padding="12,6"
+                  Command="{Binding AddIncludesToListCommand}"
+                  Content="{Binding Source={x:Static local:App.Lang}, Path=[Setup.AddFolder]}" />
+              <Button
+                  FontSize="13"
+                  Padding="12,6"
+                  Command="{Binding AddBlacklistToListCommand}"
+                  Content="{Binding Source={x:Static local:App.Lang}, Path=[Setup.AddExcluded]}" />
+            </StackPanel>
+            <TextBlock Classes="paneltitle" VerticalAlignment="Center"
+                       Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.WhereToLook]}" />
+          </DockPanel>
 
-            <ItemsControl ItemsSource="{Binding ScanProfileOptions}"
-                          AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Setup.WhatToLookFor]}">
-              <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                  <StackPanel Spacing="9" />
-                </ItemsPanelTemplate>
-              </ItemsControl.ItemsPanel>
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="vm:ScanProfileOptionVM">
-                  <Border Classes="profilecard"
-                          Classes.active="{Binding IsActive}"
-                          PointerPressed="OnProfileCardPressed">
-                    <DockPanel LastChildFill="True">
-                      <Border DockPanel.Dock="Right" Classes="studio-badge"
-                              Background="{DynamicResource VdfCardBrush}"
-                              BorderBrush="{DynamicResource VdfCardBorderBrush}"
-                              BorderThickness="1"
-                              VerticalAlignment="Top">
-                        <TextBlock FontSize="11" FontWeight="SemiBold"
-                                   Opacity="{DynamicResource VdfTextDim85Opacity}"
-                                   Text="{Binding TimeHint}" />
-                      </Border>
-                      <StackPanel Spacing="4" Margin="0,0,8,0">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                          <RadioButton GroupName="ScanProfiles" IsHitTestVisible="False"
-                                       AutomationProperties.Name="{Binding Name}"
-                                       AutomationProperties.HelpText="{Binding Description}"
-                                       Command="{Binding $parent[UserControl].((vm:MainWindowVM)DataContext).SelectScanProfileCommand}"
-                                       CommandParameter="{Binding}"
-                                       IsChecked="{Binding IsActive, Mode=OneWay}" />
-                          <TextBlock FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center"
-                                     Text="{Binding Name}" />
-                        </StackPanel>
-                        <TextBlock FontSize="12" Opacity="{DynamicResource VdfTextSecondaryOpacity}" TextWrapping="Wrap" Text="{Binding Description}" />
+          <!-- Dashed Drop Zone -->
+          <Grid Margin="0,0,0,14" MinHeight="78">
+            <Rectangle
+                Stroke="{DynamicResource VdfCardBorderBrush}"
+                StrokeThickness="1.5"
+                StrokeDashArray="5,3"
+                RadiusX="10" RadiusY="10"
+                Fill="{DynamicResource VdfCardSubtleBrush}" />
+            <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16,14">
+              <TextBlock FontSize="13" Opacity="{DynamicResource VdfTextDim85Opacity}" FontWeight="SemiBold"
+                         Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Drop.Bold]}" />
+              <TextBlock FontSize="13" Opacity="{DynamicResource VdfTextSecondaryOpacity}"
+                         Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Drop.Text]}" />
+              <Button Classes="hyperlink" FontSize="13" VerticalAlignment="Center"
+                      Command="{Binding AddIncludesToListCommand}"
+                      Content="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Drop.Browse]}" />
+            </StackPanel>
+          </Grid>
+
+          <ItemsControl ItemsSource="{Binding SetupFolders}"
+                        AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Setup.WhereToLook]}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="8" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SetupFolderVM">
+                <Border Classes="foldercard" Opacity="{Binding IsExcluded, Converter={StaticResource ExcludedOpacityConverter}}">
+                  <DockPanel LastChildFill="True">
+                    <Border DockPanel.Dock="Left" Width="36" Height="36" CornerRadius="8"
+                            Classes="drivechip"
+                            Classes.excluded="{Binding IsExcluded}">
+                      <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                                 FontWeight="Bold" FontSize="12" Text="{Binding DriveLabel}" />
+                    </Border>
+                    <Button DockPanel.Dock="Right"
+                            Classes="subtle"
+                            VerticalAlignment="Center" Padding="7,4"
+                            Command="{Binding $parent[UserControl].((vm:MainWindowVM)DataContext).RemoveSetupFolderCommand}"
+                            CommandParameter="{Binding}"
+                            ToolTip.Tip="{Binding Source={x:Static local:App.Lang}, Path=[Setup.RemoveFolder]}">
+                      <AutomationProperties.Name>
+                        <MultiBinding StringFormat="{}{0}: {1}">
+                          <Binding Source="{x:Static local:App.Lang}" Path="[Setup.RemoveFolder]" />
+                          <Binding Path="Path" />
+                        </MultiBinding>
+                      </AutomationProperties.Name>
+                      <TextBlock Text="✕" FontSize="13" Opacity="{DynamicResource VdfTextDim80Opacity}" />
+                    </Button>
+                    <Button DockPanel.Dock="Right"
+                            Classes="hyperlink"
+                            FontSize="12.5"
+                            VerticalAlignment="Center"
+                            Margin="6,0"
+                            IsVisible="{Binding ShowCountNow}"
+                            Command="{Binding $parent[UserControl].((vm:MainWindowVM)DataContext).CountFolderNowCommand}"
+                            CommandParameter="{Binding}"
+                            Content="{Binding Source={x:Static local:App.Lang}, Path=[Setup.CountNow]}" />
+                    <StackPanel Margin="12,0,6,0" VerticalAlignment="Center" Spacing="2">
+                      <TextBlock FontSize="13.5" FontWeight="SemiBold"
+                                 TextTrimming="CharacterEllipsis"
+                                 Text="{Binding Path}" ToolTip.Tip="{Binding Path}" />
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <ProgressBar Width="44" Height="4" IsIndeterminate="True"
+                                     IsVisible="{Binding IsCounting}" VerticalAlignment="Center" />
+                        <TextBlock FontSize="12.5" Opacity="{DynamicResource VdfTextSecondaryOpacity}" Text="{Binding MetaText}" />
                       </StackPanel>
-                    </DockPanel>
-                  </Border>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </ScrollViewer>
 
+      <!-- 1px Structural Hairline -->
+      <Border Grid.Column="1" Width="1" Background="{DynamicResource VdfCardBorderBrush}" Margin="0,4" />
+
+      <!-- Right Column: Detection Profiles & Single Primary CTA -->
+      <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Disabled" Padding="22,0,0,0">
+        <StackPanel>
+          <DockPanel LastChildFill="True" Margin="0,0,0,14">
             <Button
-                x:Name="ScanButton"
-                Classes="solid primary"
-                HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Center"
-                FontSize="15"
-                Padding="22,12"
-                Margin="0,18,0,0"
-                AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Scan]}"
-                Command="{Binding StartScanCommand}"
-                CommandParameter="FullScan">
-              <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
-                <PathIcon Width="13" Height="13"
-                          Foreground="{DynamicResource VdfPrimaryButtonForeground}"
-                          Data="M5,3 L17,10 L5,17 Z" />
-                <TextBlock Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Scan]}" />
-              </StackPanel>
-            </Button>
+                DockPanel.Dock="Right"
+                Classes="hyperlink"
+                FontSize="13"
+                VerticalAlignment="Center"
+                Click="OnAdvancedSettingsClick"
+                Content="{Binding Source={x:Static local:App.Lang}, Path=[Setup.AdvancedSettings]}" />
+            <TextBlock Classes="paneltitle" VerticalAlignment="Center"
+                       Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.WhatToLookFor]}" />
+          </DockPanel>
 
-            <TextBlock FontSize="12" Opacity="{DynamicResource VdfTextSecondaryOpacity}" Margin="0,12,0,0" TextWrapping="Wrap"
-                       Text="{Binding SetupFootnote}" />
-          </StackPanel>
-        </ScrollViewer>
-      </Border>
+          <ItemsControl ItemsSource="{Binding ScanProfileOptions}"
+                        AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Setup.WhatToLookFor]}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="9" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ScanProfileOptionVM">
+                <Border Classes="profilecard"
+                        Classes.active="{Binding IsActive}"
+                        PointerPressed="OnProfileCardPressed">
+                  <DockPanel LastChildFill="True">
+                    <TextBlock DockPanel.Dock="Right"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Top"
+                               Margin="8,2,0,0"
+                               Opacity="{DynamicResource VdfTextSecondaryOpacity}"
+                               Text="{Binding TimeHint}" />
+                    <StackPanel Spacing="4" Margin="0,0,8,0">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <RadioButton GroupName="ScanProfiles" IsHitTestVisible="False"
+                                     AutomationProperties.Name="{Binding Name}"
+                                     AutomationProperties.HelpText="{Binding Description}"
+                                     Command="{Binding $parent[UserControl].((vm:MainWindowVM)DataContext).SelectScanProfileCommand}"
+                                     CommandParameter="{Binding}"
+                                     IsChecked="{Binding IsActive, Mode=OneWay}" />
+                        <TextBlock FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                                   Text="{Binding Name}" />
+                      </StackPanel>
+                      <TextBlock FontSize="12.5" Opacity="{DynamicResource VdfTextSecondaryOpacity}" TextWrapping="Wrap" Text="{Binding Description}" />
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <Button
+              x:Name="ScanButton"
+              Classes="solid primary"
+              HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Center"
+              FontSize="14.5"
+              Padding="20,11"
+              Margin="0,18,0,0"
+              AutomationProperties.Name="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Scan]}"
+              Command="{Binding StartScanCommand}"
+              CommandParameter="FullScan">
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+              <PathIcon Width="13" Height="13"
+                        Foreground="{DynamicResource VdfPrimaryButtonForeground}"
+                        Data="M5,3 L17,10 L5,17 Z" />
+              <TextBlock Text="{Binding Source={x:Static local:App.Lang}, Path=[Setup.Scan]}" />
+            </StackPanel>
+          </Button>
+
+          <TextBlock FontSize="12.5" Opacity="{DynamicResource VdfTextSecondaryOpacity}" Margin="0,12,0,0" TextWrapping="Wrap"
+                     Text="{Binding SetupFootnote}" />
+        </StackPanel>
+      </ScrollViewer>
     </Grid>
 
     <!-- ======== Bottom Status Strip ======== -->
